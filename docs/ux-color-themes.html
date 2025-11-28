@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TopSalon - Color & Typography Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&family=Oswald:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* TopSalon Colors */
+            --shear-red: #B4202A;
+            --shear-red-hover: #9A1B23;
+            --deep-maroon: #8F1A22;
+            --obsidian: #0B0B0C;
+            --asphalt: #2A2A2C;
+            --bone: #F4F1EA;
+            --fade-gray: #8E8E92;
+            --brass: #C6A15B;
+
+            /* Semantic Colors */
+            --success: #22C55E;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --info: #3B82F6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--obsidian);
+            color: var(--bone);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--bone);
+        }
+
+        .subtitle {
+            color: var(--fade-gray);
+            font-size: 16px;
+            margin-bottom: 48px;
+        }
+
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid var(--asphalt);
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            color: var(--fade-gray);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+            transition: all 0.2s ease;
+        }
+
+        .tab:hover {
+            color: var(--bone);
+        }
+
+        .tab.active {
+            color: var(--shear-red);
+            border-bottom-color: var(--shear-red);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Section Headers */
+        .section-header {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: var(--bone);
+        }
+
+        .section-description {
+            color: var(--fade-gray);
+            margin-bottom: 32px;
+            font-size: 14px;
+        }
+
+        /* Color Palette Display */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .color-card {
+            background: var(--asphalt);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .color-swatch {
+            height: 120px;
+            display: flex;
+            align-items: flex-end;
+            padding: 16px;
+        }
+
+        .color-info {
+            padding: 16px;
+        }
+
+        .color-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .color-hex {
+            font-family: monospace;
+            font-size: 12px;
+            color: var(--fade-gray);
+            margin-bottom: 8px;
+        }
+
+        .color-usage {
+            font-size: 12px;
+            color: var(--fade-gray);
+        }
+
+        /* Typography Comparison */
+        .typography-comparison {
+            display: grid;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .typography-option {
+            background: var(--asphalt);
+            border-radius: 16px;
+            padding: 32px;
+            border: 2px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .typography-option:hover {
+            border-color: var(--shear-red);
+        }
+
+        .typography-label {
+            display: inline-block;
+            background: var(--shear-red);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 4px;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .typography-label.current {
+            background: var(--fade-gray);
+        }
+
+        .typography-label.recommended {
+            background: var(--success);
+        }
+
+        .type-sample-h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        .type-sample-h2 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .type-sample-body {
+            font-size: 16px;
+            color: var(--fade-gray);
+            margin-bottom: 24px;
+            max-width: 600px;
+        }
+
+        .type-sample-button {
+            display: inline-block;
+            background: transparent;
+            border: 2px solid var(--shear-red);
+            color: var(--bone);
+            padding: 12px 32px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .type-sample-button:hover {
+            background: var(--shear-red);
+        }
+
+        /* Current vs Clean Comparison */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .comparison-panel {
+            background: var(--asphalt);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+        }
+
+        .comparison-label {
+            position: absolute;
+            top: -12px;
+            left: 24px;
+            background: var(--obsidian);
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .comparison-label.before {
+            color: var(--error);
+        }
+
+        .comparison-label.after {
+            color: var(--success);
+        }
+
+        /* Component Examples */
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .component-card {
+            background: var(--asphalt);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .component-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--fade-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--shear-red);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--shear-red-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--shear-red);
+            color: var(--bone);
+        }
+
+        .btn-outline:hover {
+            background: var(--shear-red);
+            color: white;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--bone);
+        }
+
+        .btn-ghost:hover {
+            background: var(--asphalt);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--bone);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--obsidian);
+            border: 1px solid var(--fade-gray);
+            border-radius: 6px;
+            color: var(--bone);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--shear-red);
+            box-shadow: 0 0 0 3px rgba(180, 32, 42, 0.2);
+        }
+
+        .form-input::placeholder {
+            color: var(--fade-gray);
+        }
+
+        /* Card Styles */
+        .service-card {
+            background: var(--obsidian);
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid var(--asphalt);
+            transition: border-color 0.2s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--shear-red);
+        }
+
+        .service-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .service-description {
+            font-size: 14px;
+            color: var(--fade-gray);
+            margin-bottom: 16px;
+        }
+
+        .service-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--shear-red);
+        }
+
+        /* Alert Styles */
+        .alert {
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .alert-success {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--error);
+            color: var(--error);
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--warning);
+            color: var(--warning);
+        }
+
+        /* Navigation Example */
+        .nav-example {
+            background: var(--obsidian);
+            padding: 16px 24px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--bone);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-link {
+            color: var(--fade-gray);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--shear-red);
+        }
+
+        /* Verdict Section */
+        .verdict {
+            background: linear-gradient(135deg, var(--asphalt) 0%, var(--obsidian) 100%);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid var(--shear-red);
+            margin-top: 48px;
+        }
+
+        .verdict-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--shear-red);
+        }
+
+        .verdict-text {
+            color: var(--bone);
+            line-height: 1.7;
+        }
+
+        .verdict-list {
+            margin-top: 16px;
+            padding-left: 20px;
+        }
+
+        .verdict-list li {
+            margin-bottom: 8px;
+            color: var(--fade-gray);
+        }
+
+        /* Ornate Typography (Current) */
+        .ornate .type-sample-h1 {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .ornate .type-sample-h2 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .ornate .type-sample-body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .ornate .type-sample-button {
+            font-family: 'Oswald', sans-serif;
+        }
+
+        /* Clean Modern Typography */
+        .clean-modern .type-sample-h1 {
+            font-family: 'Open Sans', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .clean-modern .type-sample-h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        .clean-modern .type-sample-body {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .clean-modern .type-sample-button {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Minimal Inter */
+        .minimal-inter .type-sample-h1 {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .minimal-inter .type-sample-h2 {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .minimal-inter .type-sample-body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .minimal-inter .type-sample-button {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Geometric Outfit */
+        .geometric-outfit .type-sample-h1 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .geometric-outfit .type-sample-h2 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .geometric-outfit .type-sample-body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .geometric-outfit .type-sample-button {
+            font-family: 'Outfit', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TopSalon - Color & Typography Explorer</h1>
+        <p class="subtitle">Compare different approaches to using your color palette and typography</p>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('colors')">Color Palette</button>
+            <button class="tab" onclick="showTab('typography')">Typography Options</button>
+            <button class="tab" onclick="showTab('components')">UI Components</button>
+            <button class="tab" onclick="showTab('comparison')">Clean vs Current</button>
+        </div>
+
+        <!-- Colors Tab -->
+        <div id="colors" class="tab-content active">
+            <h2 class="section-header">Your Color Palette - Refined Usage</h2>
+            <p class="section-description">Same colors, cleaner application. Less visual noise, more breathing room.</p>
+
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--shear-red);">
+                        <span style="color: white; font-weight: 600;">Primary Action</span>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Shear Red</div>
+                        <div class="color-hex">#B4202A</div>
+                        <div class="color-usage">CTAs, links, hover states. Use sparingly for maximum impact.</div>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--obsidian);">
+                        <span style="color: var(--bone); font-weight: 600;">Background</span>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Obsidian</div>
+                        <div class="color-hex">#0B0B0C</div>
+                        <div class="color-usage">Primary background. Creates sophisticated, confident base.</div>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--asphalt);">
+                        <span style="color: var(--bone); font-weight: 600;">Surface</span>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Asphalt</div>
+                        <div class="color-hex">#2A2A2C</div>
+                        <div class="color-usage">Cards, panels, elevated surfaces. Subtle depth without harsh contrast.</div>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--bone);">
+                        <span style="color: var(--obsidian); font-weight: 600;">Primary Text</span>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Bone</div>
+                        <div class="color-hex">#F4F1EA</div>
+                        <div class="color-usage">Headings, important text. Warm white, easier on eyes than pure white.</div>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--fade-gray);">
+                        <span style="color: var(--obsidian); font-weight: 600;">Secondary Text</span>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Fade Gray</div>
+                        <div class="color-hex">#8E8E92</div>
+                        <div class="color-usage">Body text, descriptions, captions. Readable without competing.</div>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: var(--success);">
+                        <span style="color: white; font-weight: 600;">Success</span>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">Success Green</div>
+                        <div class="color-hex">#22C55E</div>
+                        <div class="color-usage">Confirmations, positive feedback, availability indicators.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Typography Tab -->
+        <div id="typography" class="tab-content">
+            <h2 class="section-header">Typography Options</h2>
+            <p class="section-description">Compare how different font combinations feel. Look for which feels most welcoming and professional.</p>
+
+            <div class="typography-comparison">
+                <!-- Current Ornate -->
+                <div class="typography-option ornate">
+                    <span class="typography-label current">Current - Ornate</span>
+                    <h1 class="type-sample-h1">Quality Cuts, Timeless Style</h1>
+                    <h2 class="type-sample-h2">MASTER BARBERS</h2>
+                    <p class="type-sample-body">Experience precision craftsmanship in every cut. Our barbers bring years of expertise to deliver the perfect look for your style.</p>
+                    <button class="type-sample-button">BOOK NOW</button>
+                    <p style="margin-top: 16px; font-size: 12px; color: var(--fade-gray);">
+                        Fonts: Cormorant Garamond (H1) + Oswald (H2/Buttons) + Inter (Body)<br>
+                        Feel: Decorative, theatrical, high-end luxury
+                    </p>
+                </div>
+
+                <!-- Clean Modern (FreshCut Style) -->
+                <div class="typography-option clean-modern">
+                    <span class="typography-label recommended">Recommended - Clean Modern</span>
+                    <h1 class="type-sample-h1">QUALITY CUTS, TIMELESS STYLE</h1>
+                    <h2 class="type-sample-h2">Master Barbers</h2>
+                    <p class="type-sample-body">Experience precision craftsmanship in every cut. Our barbers bring years of expertise to deliver the perfect look for your style.</p>
+                    <button class="type-sample-button">BOOK NOW</button>
+                    <p style="margin-top: 16px; font-size: 12px; color: var(--fade-gray);">
+                        Fonts: Open Sans (H1) + Montserrat (H2/Body/Buttons)<br>
+                        Feel: Bold, modern, confident, welcoming - like FreshCut
+                    </p>
+                </div>
+
+                <!-- Minimal Inter -->
+                <div class="typography-option minimal-inter">
+                    <span class="typography-label">Option B - Minimal Inter</span>
+                    <h1 class="type-sample-h1">Quality Cuts, Timeless Style</h1>
+                    <h2 class="type-sample-h2">Master Barbers</h2>
+                    <p class="type-sample-body">Experience precision craftsmanship in every cut. Our barbers bring years of expertise to deliver the perfect look for your style.</p>
+                    <button class="type-sample-button">BOOK NOW</button>
+                    <p style="margin-top: 16px; font-size: 12px; color: var(--fade-gray);">
+                        Fonts: Inter throughout (shadcn default)<br>
+                        Feel: Clean, neutral, highly readable, tech-forward
+                    </p>
+                </div>
+
+                <!-- Geometric Outfit -->
+                <div class="typography-option geometric-outfit">
+                    <span class="typography-label">Option C - Geometric Outfit</span>
+                    <h1 class="type-sample-h1">Quality Cuts, Timeless Style</h1>
+                    <h2 class="type-sample-h2">Master Barbers</h2>
+                    <p class="type-sample-body">Experience precision craftsmanship in every cut. Our barbers bring years of expertise to deliver the perfect look for your style.</p>
+                    <button class="type-sample-button">BOOK NOW</button>
+                    <p style="margin-top: 16px; font-size: 12px; color: var(--fade-gray);">
+                        Fonts: Outfit (Headings/Buttons) + Inter (Body)<br>
+                        Feel: Modern geometric, friendly, approachable
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Components Tab -->
+        <div id="components" class="tab-content">
+            <h2 class="section-header">UI Components with Clean Styling</h2>
+            <p class="section-description">shadcn/ui components customized with your palette. Clean, consistent, accessible.</p>
+
+            <div class="components-grid">
+                <!-- Buttons -->
+                <div class="component-card">
+                    <div class="component-title">Buttons</div>
+                    <div class="button-group">
+                        <button class="btn btn-primary">Book Now</button>
+                        <button class="btn btn-outline">Call Us</button>
+                        <button class="btn btn-ghost">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Form Input -->
+                <div class="component-card">
+                    <div class="component-title">Form Input</div>
+                    <div class="form-group">
+                        <label class="form-label">Your Name</label>
+                        <input type="text" class="form-input" placeholder="Enter your name">
+                    </div>
+                </div>
+
+                <!-- Service Card -->
+                <div class="component-card">
+                    <div class="component-title">Service Card</div>
+                    <div class="service-card">
+                        <div class="service-title">Classic Haircut</div>
+                        <div class="service-description">Precision cut tailored to your style and face shape.</div>
+                        <div class="service-price">$35</div>
+                    </div>
+                </div>
+
+                <!-- Alerts -->
+                <div class="component-card">
+                    <div class="component-title">Alerts</div>
+                    <div class="alert alert-success">Appointment confirmed!</div>
+                    <div class="alert alert-error">Please enter a valid phone number</div>
+                    <div class="alert alert-warning">Limited availability this weekend</div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="component-card" style="grid-column: 1 / -1;">
+                    <div class="component-title">Navigation</div>
+                    <div class="nav-example">
+                        <div class="nav-logo">TOPSALON</div>
+                        <nav class="nav-links">
+                            <a href="#" class="nav-link">Services</a>
+                            <a href="#" class="nav-link">Gallery</a>
+                            <a href="#" class="nav-link">Team</a>
+                            <a href="#" class="nav-link">Contact</a>
+                        </nav>
+                        <button class="btn btn-primary">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Tab -->
+        <div id="comparison" class="tab-content">
+            <h2 class="section-header">Clean Utilization vs Current Approach</h2>
+            <p class="section-description">Same colors, different application. Notice the breathing room and visual hierarchy.</p>
+
+            <div class="comparison-grid">
+                <!-- Current (Cluttered) -->
+                <div class="comparison-panel">
+                    <span class="comparison-label before">Current - Cluttered</span>
+                    <div style="padding: 20px; background: var(--obsidian); border-radius: 8px; margin-top: 12px;">
+                        <div style="font-family: 'Cormorant Garamond', serif; font-size: 36px; color: var(--brass); margin-bottom: 8px; font-weight: 700;">
+                            Premium Grooming
+                        </div>
+                        <div style="font-family: 'Oswald', sans-serif; font-size: 14px; text-transform: uppercase; letter-spacing: 3px; color: var(--shear-red); margin-bottom: 12px;">
+                            ★ MASTER BARBERS ★
+                        </div>
+                        <p style="font-size: 14px; color: var(--bone); margin-bottom: 16px; line-height: 1.4;">
+                            Experience the art of precision cuts with our <span style="color: var(--brass);">award-winning</span> team of <span style="color: var(--shear-red);">professional stylists</span>.
+                        </p>
+                        <button style="background: var(--shear-red); color: white; padding: 14px 32px; font-family: 'Oswald', sans-serif; font-size: 14px; text-transform: uppercase; letter-spacing: 2px; border: none; cursor: pointer;">
+                            ✂️ BOOK YOUR TRANSFORMATION
+                        </button>
+                    </div>
+                    <p style="margin-top: 16px; font-size: 12px; color: var(--fade-gray);">
+                        Issues: Multiple accent colors competing, decorative fonts, excessive styling, visual noise
+                    </p>
+                </div>
+
+                <!-- Clean Version -->
+                <div class="comparison-panel">
+                    <span class="comparison-label after">Clean - Confident</span>
+                    <div style="padding: 32px; background: var(--obsidian); border-radius: 8px; margin-top: 12px;">
+                        <div style="font-family: 'Open Sans', sans-serif; font-size: 36px; color: var(--bone); margin-bottom: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: -0.5px;">
+                            Quality Cuts
+                        </div>
+                        <p style="font-family: 'Montserrat', sans-serif; font-size: 16px; color: var(--fade-gray); margin-bottom: 24px; line-height: 1.6;">
+                            Precision craftsmanship from experienced barbers. Your perfect cut, every time.
+                        </p>
+                        <button class="btn btn-outline">
+                            BOOK NOW
+                        </button>
+                    </div>
+                    <p style="margin-top: 16px; font-size: 12px; color: var(--fade-gray);">
+                        Better: Single accent color, clean typography, generous spacing, confident simplicity
+                    </p>
+                </div>
+            </div>
+
+            <!-- Verdict -->
+            <div class="verdict">
+                <h3 class="verdict-title">Key Takeaway</h3>
+                <div class="verdict-text">
+                    Your colors work fine - it's the application that needs refinement. The "Clean Modern" approach uses:
+                    <ul class="verdict-list">
+                        <li>Single accent color (Shear Red only, drop the Brass gold)</li>
+                        <li>Clean sans-serif typography (Open Sans + Montserrat)</li>
+                        <li>Generous whitespace (let content breathe)</li>
+                        <li>Confident simplicity (quality speaks for itself)</li>
+                        <li>Clear visual hierarchy (one thing draws attention at a time)</li>
+                    </ul>
+                    This matches the FreshCut inspiration while keeping your sophisticated dark palette.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabId) {
+            // Hide all content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Deactivate all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected content
+            document.getElementById(tabId).classList.add('active');
+
+            // Activate clicked tab
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

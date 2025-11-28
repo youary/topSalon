@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TopSalon - Design Direction Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700;800&family=Playfair+Display:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* TopSalon Colors - Clean Utilization */
+            --shear-red: #B4202A;
+            --shear-red-hover: #9A1B23;
+            --deep-maroon: #8F1A22;
+            --obsidian: #0B0B0C;
+            --asphalt: #2A2A2C;
+            --bone: #F4F1EA;
+            --fade-gray: #8E8E92;
+
+            /* Semantic */
+            --success: #22C55E;
+            --warning: #F59E0B;
+            --error: #EF4444;
+
+            /* Typography - Clean Modern */
+            --font-display: 'Open Sans', sans-serif;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--obsidian);
+            color: var(--bone);
+            line-height: 1.6;
+        }
+
+        /* Navigation Controls */
+        .controls {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(11, 11, 12, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 16px 24px;
+            z-index: 1000;
+            border-bottom: 1px solid var(--asphalt);
+        }
+
+        .controls-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .direction-info {
+            flex: 1;
+        }
+
+        .direction-number {
+            font-family: var(--font-heading);
+            font-size: 12px;
+            color: var(--shear-red);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .direction-name {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--bone);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            background: var(--asphalt);
+            border: 1px solid var(--fade-gray);
+            color: var(--bone);
+            padding: 10px 20px;
+            font-family: var(--font-heading);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--shear-red);
+            border-color: var(--shear-red);
+            color: white;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .nav-btn:disabled:hover {
+            background: var(--asphalt);
+            border-color: var(--fade-gray);
+            color: var(--bone);
+        }
+
+        .thumbnail-nav {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            background: rgba(11, 11, 12, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--asphalt);
+            z-index: 1000;
+        }
+
+        .thumbnail {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--asphalt);
+            border: 2px solid var(--fade-gray);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .thumbnail.active {
+            background: var(--shear-red);
+            border-color: var(--shear-red);
+            transform: scale(1.2);
+        }
+
+        .thumbnail:hover {
+            border-color: var(--shear-red);
+        }
+
+        /* Main Content */
+        .showcase {
+            padding-top: 80px;
+            padding-bottom: 80px;
+        }
+
+        .direction {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .direction.active {
+            display: block;
+        }
+
+        /* Common Styles for All Directions */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 48px 24px;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 80px 24px;
+        }
+
+        /* Direction-specific metadata */
+        .direction-meta {
+            background: var(--asphalt);
+            border-radius: 12px;
+            padding: 32px;
+            margin: 0 24px 48px;
+            max-width: 1240px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .meta-title {
+            font-family: var(--font-heading);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--shear-red);
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .meta-item h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--fade-gray);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .meta-item p {
+            font-size: 14px;
+            color: var(--bone);
+            line-height: 1.6;
+        }
+
+        /* Shared Components */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            font-family: var(--font-heading);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--shear-red);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--shear-red-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--shear-red);
+            color: var(--bone);
+        }
+
+        .btn-outline:hover {
+            background: var(--shear-red);
+            color: white;
+        }
+
+        /* ========================================
+           DIRECTION 1: Bold Confidence
+           ======================================== */
+        .bold-confidence .hero {
+            background: var(--obsidian);
+        }
+
+        .bold-confidence .hero-content {
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .bold-confidence h1 {
+            font-family: var(--font-display);
+            font-size: 72px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            color: var(--bone);
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+
+        .bold-confidence .hero-subtitle {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            color: var(--fade-gray);
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .bold-confidence .cta-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .bold-confidence .contact-bar {
+            margin-top: 48px;
+            padding-top: 48px;
+            border-top: 1px solid var(--asphalt);
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .bold-confidence .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--fade-gray);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .bold-confidence .contact-item:hover {
+            color: var(--shear-red);
+        }
+
+        .bold-confidence .contact-icon {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* ========================================
+           DIRECTION 2: Spacious Elegance
+           ======================================== */
+        .spacious-elegance .hero {
+            background: var(--obsidian);
+            padding: 120px 24px;
+        }
+
+        .spacious-elegance .hero-content {
+            max-width: 700px;
+        }
+
+        .spacious-elegance h1 {
+            font-family: var(--font-display);
+            font-size: 64px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            color: var(--bone);
+            margin-bottom: 32px;
+            line-height: 1.1;
+        }
+
+        .spacious-elegance .hero-text {
+            font-family: var(--font-body);
+            font-size: 18px;
+            color: var(--fade-gray);
+            margin-bottom: 48px;
+            line-height: 1.7;
+            max-width: 500px;
+        }
+
+        .spacious-elegance .contact-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .spacious-elegance .contact-card {
+            background: var(--asphalt);
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            color: var(--bone);
+        }
+
+        .spacious-elegance .contact-card:hover {
+            border-color: var(--shear-red);
+            transform: translateY(-4px);
+        }
+
+        .spacious-elegance .contact-card-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--fade-gray);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .spacious-elegance .contact-card-value {
+            font-family: var(--font-heading);
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--bone);
+        }
+
+        /* ========================================
+           DIRECTION 3: Gallery First
+           ======================================== */
+        .gallery-first .hero {
+            background: linear-gradient(to bottom, rgba(11,11,12,0.8), var(--obsidian)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect fill="%232A2A2C" width="400" height="400"/><rect fill="%23B4202A" width="100" height="100" x="0" y="0" opacity="0.1"/><rect fill="%23B4202A" width="100" height="100" x="200" y="100" opacity="0.1"/><rect fill="%23B4202A" width="100" height="100" x="100" y="200" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .gallery-first .hero-content {
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .gallery-first h1 {
+            font-family: var(--font-display);
+            font-size: 56px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            color: var(--bone);
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        .gallery-first .hero-tagline {
+            font-family: var(--font-heading);
+            font-size: 16px;
+            color: var(--shear-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 32px;
+            font-weight: 600;
+        }
+
+        .gallery-first .gallery-preview {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin: 48px 0;
+        }
+
+        .gallery-first .gallery-item {
+            aspect-ratio: 1;
+            background: var(--asphalt);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-first .gallery-item::after {
+            content: '✂';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 48px;
+            opacity: 0.2;
+        }
+
+        /* ========================================
+           DIRECTION 4: Side Navigation Modern
+           ======================================== */
+        .side-nav-modern .hero {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 0;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .side-nav-modern .sidebar {
+            background: var(--asphalt);
+            padding: 48px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            border-right: 1px solid var(--obsidian);
+        }
+
+        .side-nav-modern .logo {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            color: var(--bone);
+        }
+
+        .side-nav-modern .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .side-nav-modern .nav-link {
+            font-family: var(--font-heading);
+            font-size: 14px;
+            color: var(--fade-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .side-nav-modern .nav-link:hover {
+            color: var(--shear-red);
+        }
+
+        .side-nav-modern .sidebar-cta {
+            margin-top: auto;
+        }
+
+        .side-nav-modern .hero-main {
+            padding: 80px 64px;
+            display: flex;
+            align-items: center;
+        }
+
+        .side-nav-modern h1 {
+            font-family: var(--font-display);
+            font-size: 64px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            color: var(--bone);
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+
+        .side-nav-modern .hero-description {
+            font-size: 18px;
+            color: var(--fade-gray);
+            margin-bottom: 32px;
+            line-height: 1.7;
+            max-width: 500px;
+        }
+
+        /* ========================================
+           DIRECTION 5: Minimal Centered
+           ======================================== */
+        .minimal-centered .hero {
+            background: var(--obsidian);
+        }
+
+        .minimal-centered .hero-content {
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .minimal-centered h1 {
+            font-family: var(--font-display);
+            font-size: 48px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            color: var(--bone);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .minimal-centered .divider {
+            width: 60px;
+            height: 2px;
+            background: var(--shear-red);
+            margin: 32px auto;
+        }
+
+        .minimal-centered .hero-text {
+            font-size: 16px;
+            color: var(--fade-gray);
+            margin-bottom: 48px;
+            line-height: 1.7;
+        }
+
+        .minimal-centered .minimal-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-heading);
+            font-size: 14px;
+            color: var(--bone);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .minimal-centered .minimal-cta:hover {
+            color: var(--shear-red);
+        }
+
+        .minimal-centered .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--asphalt);
+            margin-top: 64px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .minimal-centered .contact-method {
+            background: var(--obsidian);
+            padding: 32px 24px;
+            text-align: center;
+            transition: background 0.2s ease;
+            cursor: pointer;
+        }
+
+        .minimal-centered .contact-method:hover {
+            background: var(--asphalt);
+        }
+
+        .minimal-centered .contact-method-icon {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .minimal-centered .contact-method-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--fade-gray);
+            font-weight: 600;
+        }
+
+        /* ========================================
+           DIRECTION 6: Service Cards Hero
+           ======================================== */
+        .service-cards-hero .hero {
+            background: var(--obsidian);
+            padding: 64px 24px;
+        }
+
+        .service-cards-hero .hero-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .service-cards-hero h1 {
+            font-family: var(--font-display);
+            font-size: 56px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            color: var(--bone);
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        .service-cards-hero .hero-subtitle {
+            font-size: 18px;
+            color: var(--fade-gray);
+        }
+
+        .service-cards-hero .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto 48px;
+        }
+
+        .service-cards-hero .service-card {
+            background: var(--asphalt);
+            padding: 32px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .service-cards-hero .service-card:hover {
+            border-color: var(--shear-red);
+            transform: translateY(-4px);
+        }
+
+        .service-cards-hero .service-name {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--bone);
+        }
+
+        .service-cards-hero .service-desc {
+            font-size: 14px;
+            color: var(--fade-gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .service-cards-hero .service-price {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--shear-red);
+            margin-bottom: 20px;
+        }
+
+        .service-cards-hero .quick-contact {
+            text-align: center;
+            padding: 48px 24px;
+            background: var(--asphalt);
+            border-radius: 12px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ========================================
+           DIRECTION 7: Split Screen Impact
+           ======================================== */
+        .split-screen .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .split-screen .hero-left {
+            background: var(--obsidian);
+            padding: 80px 64px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .split-screen .hero-right {
+            background: linear-gradient(135deg, var(--asphalt) 0%, var(--obsidian) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 64px;
+        }
+
+        .split-screen h1 {
+            font-family: var(--font-display);
+            font-size: 56px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            color: var(--bone);
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+
+        .split-screen .hero-text {
+            font-size: 18px;
+            color: var(--fade-gray);
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        .split-screen .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+
+        .split-screen .stat-number {
+            font-family: var(--font-display);
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--shear-red);
+            margin-bottom: 8px;
+        }
+
+        .split-screen .stat-label {
+            font-size: 14px;
+            color: var(--fade-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ========================================
+           DIRECTION 9: FreshCut-Inspired Dynamic Split
+           ======================================== */
+        .freshcut-split .hero {
+            position: relative;
+            display: grid;
+            grid-template-columns: 57.5% 42.5%;
+            gap: 0;
+            min-height: 100vh;
+            aspect-ratio: 16/9;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .freshcut-split .hero-left-photo {
+            background: linear-gradient(rgba(11,11,12,0.1), rgba(11,11,12,0.1)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900"><rect fill="%23d4cfc8" width="1200" height="900"/><circle cx="200" cy="150" r="60" fill="%23ffffff" opacity="0.4"/><circle cx="300" cy="150" r="60" fill="%23ffffff" opacity="0.4"/><circle cx="400" cy="150" r="60" fill="%23ffffff" opacity="0.4"/><text x="600" y="500" font-size="100" fill="%238E8E92" opacity="0.2" text-anchor="middle" font-family="sans-serif">BARBER</text><text x="600" y="600" font-size="100" fill="%238E8E92" opacity="0.2" text-anchor="middle" font-family="sans-serif">AT WORK</text></svg>');
+            background-size: cover;
+            background-position: center center;
+            position: relative;
+        }
+
+        .freshcut-split .hero-right-container {
+            background: #cc2d30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            position: relative;
+        }
+
+        .freshcut-split .framed-photo {
+            width: 72%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(rgba(11,11,12,0.1), rgba(11,11,12,0.1)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><defs><pattern id="tile" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><rect fill="%23c4c4c4" width="100" height="100"/><rect fill="%23d8d8d8" x="2" y="2" width="96" height="96"/></pattern></defs><rect fill="url(%23tile)" width="800" height="300"/><rect fill="%232A2A2C" y="300" width="800" height="300"/><text x="400" y="350" font-size="60" fill="%23F4F1EA" opacity="0.3" text-anchor="middle" font-family="sans-serif">FRESH FADE</text></svg>');
+            background-size: cover;
+            background-position: center;
+            border: none;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .freshcut-split .hero-typography {
+            position: absolute;
+            top: 0;
+            left: 32px;
+            bottom: 0;
+            z-index: 10;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .freshcut-split .hero-main-text {
+            font-family: 'Didot', 'Bodoni MT', 'Playfair Display', serif;
+            font-size: clamp(120px, 16vw, 220px);
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: -8px;
+            color: white;
+            line-height: 0.9;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            margin: 0;
+            font-style: normal;
+            -webkit-text-stroke: 0.5px rgba(255,255,255,0.3);
+        }
+
+        .freshcut-split .vertical-text {
+            position: absolute;
+            left: calc(57.5% + 12px);
+            top: 50%;
+            transform: translateY(-50%) rotate(-90deg);
+            transform-origin: center;
+            font-family: 'Didot', 'Bodoni MT', 'Playfair Display', serif;
+            font-size: clamp(14px, 1.2vw, 18px);
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: white;
+            white-space: nowrap;
+            z-index: 11;
+        }
+
+        .freshcut-split .cta-overlay {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            right: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(11, 11, 12, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 20px 32px;
+            border-radius: 8px;
+            z-index: 20;
+            pointer-events: all;
+        }
+
+        .freshcut-split .contact-quick {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .freshcut-split .contact-quick a {
+            font-family: var(--font-heading);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--bone);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s ease;
+        }
+
+        .freshcut-split .contact-quick a:hover {
+            color: var(--shear-red);
+        }
+
+        @media (max-width: 1024px) {
+            .freshcut-split .hero {
+                grid-template-columns: 1fr;
+                grid-template-rows: 55% 45%;
+                aspect-ratio: 9/16;
+            }
+
+            .freshcut-split .hero-main-text {
+                font-size: clamp(80px, 12vw, 120px);
+                letter-spacing: -4px;
+            }
+
+            .freshcut-split .hero-typography {
+                left: 24px;
+            }
+
+            .freshcut-split .vertical-text {
+                left: auto;
+                right: 24px;
+                top: 60%;
+            }
+
+            .freshcut-split .cta-overlay {
+                flex-direction: column;
+                gap: 16px;
+                left: 24px;
+                right: 24px;
+                bottom: 24px;
+                padding: 20px 24px;
+            }
+
+            .freshcut-split .contact-quick {
+                flex-direction: column;
+                gap: 12px;
+                width: 100%;
+            }
+        }
+
+        /* ========================================
+           DIRECTION 8: Work Portfolio Focus
+           ======================================== */
+        .work-portfolio .hero {
+            background: var(--obsidian);
+            padding: 48px 24px;
+        }
+
+        .work-portfolio .hero-intro {
+            max-width: 700px;
+            margin: 0 auto 48px;
+            text-align: center;
+        }
+
+        .work-portfolio h1 {
+            font-family: var(--font-display);
+            font-size: 48px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            color: var(--bone);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .work-portfolio .hero-tagline {
+            font-size: 16px;
+            color: var(--fade-gray);
+            margin-bottom: 48px;
+        }
+
+        .work-portfolio .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            max-width: 1200px;
+            margin: 0 auto 48px;
+        }
+
+        .work-portfolio .portfolio-item {
+            aspect-ratio: 4/5;
+            background: var(--asphalt);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .work-portfolio .portfolio-item:hover {
+            transform: scale(1.05);
+        }
+
+        .work-portfolio .portfolio-item:nth-child(1) {
+            grid-row: span 2;
+        }
+
+        .work-portfolio .portfolio-item::after {
+            content: 'BEFORE/AFTER';
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--bone);
+            background: var(--shear-red);
+            padding: 4px 12px;
+            border-radius: 4px;
+        }
+
+        .work-portfolio .cta-banner {
+            background: var(--asphalt);
+            padding: 48px 32px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* ========================================
+           DIRECTION 10: Freshcut Hero Replica
+           ======================================== */
+        .freshcut-hero .hero {
+            position: relative;
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 0;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .freshcut-hero .panel-left {
+            flex: 0 0 55%;
+            position: relative;
+            background:
+                radial-gradient(circle at 14% 14%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.0) 18%),
+                radial-gradient(circle at 22% 16%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.0) 16%),
+                radial-gradient(circle at 30% 18%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.0) 14%),
+                linear-gradient(120deg, #8c6b5c 0%, #bfa48e 30%, #5b463a 60%, #1b1a1d 100%);
+            filter: saturate(1.05);
+        }
+
+        .freshcut-hero .panel-left::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, rgba(12, 12, 14, 0.35) 0%, rgba(12, 12, 14, 0.05) 35%, rgba(12, 12, 14, 0.0) 60%),
+                radial-gradient(120% 120% at 70% 70%, rgba(0, 0, 0, 0.25), transparent 65%);
+            mix-blend-mode: multiply;
+            pointer-events: none;
+        }
+
+        .freshcut-hero .panel-right {
+            flex: 0 0 45%;
+            background: #cc2d30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: clamp(16px, 4vw, 40px);
+        }
+
+        .freshcut-hero .inset-frame {
+            position: relative;
+            width: 72%;
+            aspect-ratio: 4 / 3;
+            background:
+                linear-gradient(180deg, #d4cfc6 0%, #c7beb2 32%, #1f1f21 65%, #0f0f11 100%),
+                radial-gradient(140% 140% at 30% 20%, rgba(255, 255, 255, 0.25), transparent 45%);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+        }
+
+        .freshcut-hero .inset-frame::before {
+            content: '';
+            position: absolute;
+            inset: 8%;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 2px;
+            pointer-events: none;
+        }
+
+        .freshcut-hero .hero-title {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', 'Didot', 'Bodoni MT', serif;
+            font-size: clamp(96px, 15vw, 220px);
+            font-weight: 600;
+            letter-spacing: -0.045em;
+            color: #f4f1ea;
+            text-transform: uppercase;
+            line-height: 0.9;
+            pointer-events: none;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        .freshcut-hero .hero-title span {
+            position: relative;
+            display: inline-block;
+            transform: translateY(4%);
+        }
+
+        .freshcut-hero .hero-title span::after {
+            content: 'Barbershop';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: -1.28em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-family: 'Playfair Display', 'Didot', 'Bodoni MT', serif;
+            font-size: clamp(12px, 1.2vw, 18px);
+            letter-spacing: 3px;
+            color: #f7f4ed;
+            text-transform: uppercase;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .freshcut-hero .composition-notes {
+            position: absolute;
+            bottom: clamp(16px, 3vw, 32px);
+            left: clamp(16px, 3vw, 32px);
+            background: rgba(11, 11, 12, 0.78);
+            color: var(--bone);
+            padding: 16px 20px;
+            border-radius: 8px;
+            max-width: 420px;
+            font-size: 13px;
+            line-height: 1.6;
+            border: 1px solid rgba(244, 241, 234, 0.08);
+        }
+
+        .freshcut-hero .composition-notes strong {
+            color: #f7f4ed;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 1024px) {
+            .freshcut-hero .hero {
+                flex-direction: column;
+                min-height: 120vh;
+            }
+
+            .freshcut-hero .panel-left,
+            .freshcut-hero .panel-right {
+                flex: 0 0 auto;
+                width: 100%;
+                min-height: 45vh;
+            }
+
+            .freshcut-hero .panel-right {
+                min-height: 40vh;
+            }
+
+            .freshcut-hero .inset-frame {
+                width: 78%;
+            }
+
+            .freshcut-hero .hero-title {
+                font-size: clamp(72px, 18vw, 160px);
+                padding: 0 12px;
+            }
+
+            .freshcut-hero .hero-title span::after {
+                top: 0;
+                bottom: 0;
+                right: -0.32em;
+                transform: rotate(180deg);
+            }
+
+            .freshcut-hero .composition-notes {
+                position: static;
+                margin: 16px auto 24px;
+                max-width: 90%;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .bold-confidence h1 { font-size: 48px; }
+            .spacious-elegance h1 { font-size: 48px; }
+            .gallery-first h1 { font-size: 40px; }
+            .gallery-first .gallery-preview { grid-template-columns: repeat(2, 1fr); }
+            .side-nav-modern .hero { grid-template-columns: 1fr; }
+            .side-nav-modern .sidebar { display: none; }
+            .split-screen .hero { grid-template-columns: 1fr; }
+            .work-portfolio .portfolio-grid { grid-template-columns: 1fr; }
+            .minimal-centered .contact-grid { grid-template-columns: 1fr; }
+            .service-cards-hero .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Controls -->
+    <div class="controls">
+        <div class="controls-inner">
+            <div class="direction-info">
+                <div class="direction-number" id="directionNumber">Direction 1 of 10</div>
+                <div class="direction-name" id="directionName">Bold Confidence</div>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn" id="prevBtn" onclick="navigate(-1)">← Previous</button>
+                <button class="nav-btn" id="nextBtn" onclick="navigate(1)">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thumbnail Navigation -->
+    <div class="thumbnail-nav" id="thumbnailNav"></div>
+
+    <!-- Main Showcase -->
+    <div class="showcase">
+        <!-- Direction 1: Bold Confidence -->
+        <div class="direction bold-confidence active" data-index="0" data-name="Bold Confidence">
+            <div class="direction-meta">
+                <div class="meta-title">Design Philosophy</div>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <h4>Personality</h4>
+                        <p>Strong, confident, no-nonsense professional</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Layout</h4>
+                        <p>Centered, symmetrical, bold typography</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Hierarchy</h4>
+                        <p>Massive headline, contact always visible</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Best For</h4>
+                        <p>Making strong first impression, maximizing contact visibility</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>QUALITY CUTS,<br>TIMELESS STYLE</h1>
+                    <p class="hero-subtitle">Precision craftsmanship from master barbers</p>
+                    <div class="cta-group">
+                        <a href="tel:555-0100" class="btn btn-primary">Call Now</a>
+                        <a href="#" class="btn btn-outline">View Services</a>
+                    </div>
+                    <div class="contact-bar">
+                        <a href="tel:555-0100" class="contact-item">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20 10.999h2C22 5.869 18.127 2 12.99 2v2C17.052 4 20 6.943 20 10.999z"/>
+                                <path d="M13 8c2.103 0 3 .897 3 3h2c0-3.225-1.775-5-5-5v2zm3.422 5.443a1.001 1.001 0 0 0-1.391.043l-2.393 2.461c-.576-.11-1.734-.471-2.926-1.66-1.192-1.193-1.553-2.354-1.66-2.926l2.459-2.394a1 1 0 0 0 .043-1.391L6.859 3.513a1 1 0 0 0-1.391-.087l-2.17 1.861a1 1 0 0 0-.29.649c-.015.25-.301 6.172 4.291 10.766C11.305 20.707 16.323 21 17.705 21c.202 0 .326-.006.359-.008a.992.992 0 0 0 .648-.291l1.86-2.171a.997.997 0 0 0-.086-1.391l-4.064-3.696z"/>
+                            </svg>
+                            <span>(555) 555-0100</span>
+                        </a>
+                        <a href="https://instagram.com/topsalon" class="contact-item">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M11.999 7.377a4.623 4.623 0 1 0 0 9.248 4.623 4.623 0 0 0 0-9.248zm0 7.627a3.004 3.004 0 1 1 0-6.008 3.004 3.004 0 0 1 0 6.008z"/>
+                                <circle cx="16.806" cy="7.207" r="1.078"/>
+                                <path d="M20.533 6.111A4.605 4.605 0 0 0 17.9 3.479a6.606 6.606 0 0 0-2.186-.42c-.963-.042-1.268-.054-3.71-.054s-2.755 0-3.71.054a6.554 6.554 0 0 0-2.184.42 4.6 4.6 0 0 0-2.633 2.632 6.585 6.585 0 0 0-.419 2.186c-.043.962-.056 1.267-.056 3.71 0 2.442 0 2.753.056 3.71.015.748.156 1.486.419 2.187a4.61 4.61 0 0 0 2.634 2.632 6.584 6.584 0 0 0 2.185.45c.963.042 1.268.055 3.71.055s2.755 0 3.71-.055a6.615 6.615 0 0 0 2.186-.419 4.613 4.613 0 0 0 2.633-2.633c.263-.7.404-1.438.419-2.186.043-.962.056-1.267.056-3.71s0-2.753-.056-3.71a6.581 6.581 0 0 0-.421-2.217zm-1.218 9.532a5.043 5.043 0 0 1-.311 1.688 2.987 2.987 0 0 1-1.712 1.711 4.985 4.985 0 0 1-1.67.311c-.95.044-1.218.055-3.654.055-2.438 0-2.687 0-3.655-.055a4.96 4.96 0 0 1-1.669-.311 2.985 2.985 0 0 1-1.719-1.711 5.08 5.08 0 0 1-.311-1.669c-.043-.95-.053-1.218-.053-3.654 0-2.437 0-2.686.053-3.655a5.038 5.038 0 0 1 .311-1.687c.305-.789.93-1.41 1.719-1.712a5.01 5.01 0 0 1 1.669-.311c.951-.043 1.218-.055 3.655-.055s2.687 0 3.654.055a4.96 4.96 0 0 1 1.67.311 2.991 2.991 0 0 1 1.712 1.712 5.08 5.08 0 0 1 .311 1.669c.043.951.054 1.218.054 3.655 0 2.436 0 2.698-.043 3.654h-.011z"/>
+                            </svg>
+                            <span>@topsalon</span>
+                        </a>
+                        <a href="https://wa.me/5555550100" class="contact-item">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                            </svg>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Direction 2: Spacious Elegance -->
+        <div class="direction spacious-elegance" data-index="1" data-name="Spacious Elegance">
+            <div class="direction-meta">
+                <div class="meta-title">Design Philosophy</div>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <h4>Personality</h4>
+                        <p>Calm, refined, welcoming professional</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Layout</h4>
+                        <p>Left-aligned, generous whitespace, breathing room</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Hierarchy</h4>
+                        <p>Clear but gentle, contact cards as equals</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Best For</h4>
+                        <p>Creating welcoming atmosphere, reducing visual stress</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>QUALITY CUTS</h1>
+                    <p class="hero-text">Precision craftsmanship from experienced barbers. Your perfect cut, every time.</p>
+                    <div class="contact-options">
+                        <a href="tel:555-0100" class="contact-card">
+                            <div class="contact-card-label">Call</div>
+                            <div class="contact-card-value">(555) 555-0100</div>
+                        </a>
+                        <a href="https://instagram.com/topsalon" class="contact-card">
+                            <div class="contact-card-label">Instagram</div>
+                            <div class="contact-card-value">@topsalon</div>
+                        </a>
+                        <a href="https://wa.me/5555550100" class="contact-card">
+                            <div class="contact-card-label">WhatsApp</div>
+                            <div class="contact-card-value">Message Us</div>
+                        </a>
+                    </div>
+                    <a href="#services" class="btn btn-outline">View Services</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Direction 3: Gallery First -->
+        <div class="direction gallery-first" data-index="2" data-name="Gallery First">
+            <div class="direction-meta">
+                <div class="meta-title">Design Philosophy</div>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <h4>Personality</h4>
+                        <p>Work speaks louder than words</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Layout</h4>
+                        <p>Portfolio grid above fold, visual impact first</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Hierarchy</h4>
+                        <p>Photos first, contact second, copy minimal</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Best For</h4>
+                        <p>Showcasing quality work immediately, visual learners</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="hero">
+                <div class="hero-content">
+                    <p class="hero-tagline">Master Barbers</p>
+                    <h1>See The<br>Difference</h1>
+                    <div class="gallery-preview">
+                        <div class="gallery-item"></div>
+                        <div class="gallery-item"></div>
+                        <div class="gallery-item"></div>
+                        <div class="gallery-item"></div>
+                    </div>
+                    <div class="cta-group">
+                        <a href="tel:555-0100" class="btn btn-primary">Call to Book</a>
+                        <a href="https://instagram.com/topsalon" class="btn btn-outline">Instagram</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Direction 4: Side Navigation Modern -->
+        <div class="direction side-nav-modern" data-index="3" data-name="Side Navigation Modern">
+            <div class="direction-meta">
+                <div class="meta-title">Design Philosophy</div>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <h4>Personality</h4>
+                        <p>Modern app-like interface, tech-forward</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Layout</h4>
+                        <p>Fixed sidebar navigation, content area spacious</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Hierarchy</h4>
+                        <p>Navigation always accessible, clean separation</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Best For</h4>
+                        <p>Multi-section sites, desktop-first experience</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="hero">
+                <div class="sidebar">
+                    <div class="logo">TOPSALON</div>
+                    <nav class="nav-links">
+                        <a href="#services" class="nav-link">Services</a>
+                        <a href="#gallery" class="nav-link">Gallery</a>
+                        <a href="#team" class="nav-link">Team</a>
+                        <a href="#contact" class="nav-link">Contact</a>
+                    </nav>
+                    <div class="sidebar-cta">
+                        <a href="tel:555-0100" class="btn btn-primary" style="width: 100%;">Book Now</a>
+                    </div>
+                </div>
+                <div class="hero-main">
+                    <div>
+                        <h1>PRECISION<br>CRAFTSMANSHIP</h1>
+                        <p class="hero-description">Expert cuts from master barbers. Book your appointment today via phone, Instagram DM, or WhatsApp.</p>
+                        <div class="cta-group">
+                            <a href="tel:555-0100" class="btn btn-outline">Call (555) 555-0100</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Direction 5: Minimal Centered -->
+        <div class="direction minimal-centered" data-index="4" data-name="Minimal Centered">
+            <div class="direction-meta">
+                <div class="meta-title">Design Philosophy</div>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <h4>Personality</h4>
+                        <p>Understated confidence, let quality speak</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Layout</h4>
+                        <p>Ultra-minimal, centered, maximum whitespace</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Hierarchy</h4>
+                        <p>Subtle, refined, no visual competition</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Best For</h4>
+                        <p>Sophisticated audience, minimalist aesthetic lovers</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Quality Cuts,<br>Timeless Style</h1>
+                    <div class="divider"></div>
+                    <p class="hero-text">Precision craftsmanship from master barbers. Book your appointment through your preferred channel.</p>
+                    <a href="#contact" class="minimal-cta">
+                        <span>Get in Touch</span>
+                        <span>→</span>
+                    </a>
+                    <div class="contact-grid">
+                        <div class="contact-method">
+                            <div class="contact-method-icon">📞</div>
+                            <div class="contact-method-label">Call</div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="contact-method-icon">📸</div>
+                            <div class="contact-method-label">Instagram</div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="contact-method-icon">💬</div>
+                            <div class="contact-method-label">WhatsApp</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Direction 6: Service Cards Hero -->
+        <div class="direction service-cards-hero" data-index="5" data-name="Service Cards Hero">
+            <div class="direction-meta">
+                <div class="meta-title">Design Philosophy</div>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <h4>Personality</h4>
+                        <p>Service-focused, clear value proposition</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Layout</h4>
+                        <p>Services immediately visible, pricing transparent</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Hierarchy</h4>
+                        <p>Services as hero content, contact below</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Best For</h4>
+                        <p>Price-conscious customers, comparison shoppers</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-header">
+                        <h1>PREMIUM CUTS</h1>
+                        <p class="hero-subtitle">Quality services at competitive prices</p>
+                    </div>
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <div class="service-name">Classic Haircut</div>
+                            <div class="service-desc">Precision cut tailored to your style and face shape</div>
+                            <div class="service-price">$35</div>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-name">Haircut + Beard</div>
+                            <div class="service-desc">Full grooming service for the complete look</div>
+                            <div class="service-price">$50</div>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-name">Hot Towel Shave</div>
+                            <div class="service-desc">Traditional straight razor shave experience</div>
+                            <div class="service-price">$40</div>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-name">Kids Cut</div>
+                            <div class="service-desc">Patient, professional service for young clients</div>
+                            <div class="service-price">$25</div>
+                        </div>
+                    </div>
+                    <div class="quick-contact">
+                        <p style="color: var(--fade-gray); margin-bottom: 24px;">Ready to book? Contact us:</p>
+                        <div class="cta-group">
+                            <a href="tel:555-0100" class="btn btn-primary">Call (555) 555-0100</a>
+                            <a href="https://instagram.com/topsalon" class="btn btn-outline">Instagram DM</a>
+                            <a href="https://wa.me/5555550100" class="btn btn-outline">WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Direction 7: Split Screen Impact -->
+        <div class="direction split-screen" data-index="6" data-name="Split Screen Impact">
+            <div class="direction-meta">
+                <div class="meta-title">Design Philosophy</div>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <h4>Personality</h4>
+                        <p>Bold asymmetry, modern editorial feel</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Layout</h4>
+                        <p>50/50 split, content vs. visual/stats</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Hierarchy</h4>
+                        <p>Equal weight, dual focal points</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Best For</h4>
+                        <p>Credibility building, showing experience/stats</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="hero">
+                <div class="hero-left">
+                    <h1>MASTER<br>BARBERS</h1>
+                    <p class="hero-text">Over 15 years of combined experience delivering precision cuts and exceptional service.</p>
+                    <div class="cta-group">
+                        <a href="tel:555-0100" class="btn btn-primary">Call to Book</a>
+                        <a href="https://instagram.com/topsalon" class="btn btn-outline">See Our Work</a>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="stats-grid">
+                        <div>
+                            <div class="stat-number">15+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div>
+                            <div class="stat-number">5K+</div>
+                            <div class="stat-label">Happy Clients</div>
+                        </div>
+                        <div>
+                            <div class="stat-number">4.9</div>
+                            <div class="stat-label">Average Rating</div>
+                        </div>
+                        <div>
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Direction 8: FreshCut-Inspired Dynamic Split -->
+        <div class="direction freshcut-split" data-index="7" data-name="FreshCut-Inspired Dynamic Split">
+            <div class="direction-meta">
+                <div class="meta-title">Design Philosophy</div>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <h4>Personality</h4>
+                        <p>Dynamic storytelling, editorial impact, visual-first</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Layout</h4>
+                        <p>50/50 photo split, overlaid typography, vertical text accent</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Hierarchy</h4>
+                        <p>Photos + typography create one unified statement</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Best For</h4>
+                        <p>Visual impact, showing process + result, modern editorial feel</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="hero">
+                <div class="hero-left-photo"></div>
+                <div class="hero-right-container">
+                    <div class="framed-photo"></div>
+                </div>
+
+                <!-- Overlaid Typography -->
+                <div class="hero-typography">
+                    <h1 class="hero-main-text">TOPSALON</h1>
+                </div>
+
+                <!-- Vertical Text Detail -->
+                <div class="vertical-text">MASTER BARBERS</div>
+
+                <!-- Contact CTA Overlay -->
+                <div class="cta-overlay">
+                    <div class="contact-quick">
+                        <a href="tel:555-0100">
+                            <span>📞</span>
+                            <span>(555) 555-0100</span>
+                        </a>
+                        <a href="https://instagram.com/topsalon">
+                            <span>📸</span>
+                            <span>@topsalon</span>
+                        </a>
+                        <a href="https://wa.me/5555550100">
+                            <span>💬</span>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                    <a href="#services" class="btn btn-primary">View Services</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Direction 9: Work Portfolio Focus -->
+        <div class="direction work-portfolio" data-index="8" data-name="Work Portfolio Focus">
+            <div class="direction-meta">
+                <div class="meta-title">Design Philosophy</div>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <h4>Personality</h4>
+                        <p>Portfolio-first, Instagram-like visual grid</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Layout</h4>
+                        <p>Masonry grid, large before/after showcase</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Hierarchy</h4>
+                        <p>Photos dominate, copy minimal, social proof</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Best For</h4>
+                        <p>Visual storytelling, Instagram-savvy audience</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-intro">
+                        <h1>Our Work Speaks</h1>
+                        <p class="hero-tagline">Browse recent transformations and book your appointment</p>
+                    </div>
+                    <div class="portfolio-grid">
+                        <div class="portfolio-item"></div>
+                        <div class="portfolio-item"></div>
+                        <div class="portfolio-item"></div>
+                        <div class="portfolio-item"></div>
+                        <div class="portfolio-item"></div>
+                        <div class="portfolio-item"></div>
+                    </div>
+                    <div class="cta-banner">
+                        <h2 style="font-family: var(--font-heading); font-size: 24px; margin-bottom: 16px; color: var(--bone);">Ready for Your Transformation?</h2>
+                        <p style="color: var(--fade-gray); margin-bottom: 32px;">Book via phone, Instagram DM, or WhatsApp</p>
+                        <div class="cta-group">
+                            <a href="tel:555-0100" class="btn btn-primary">Call Now</a>
+                            <a href="https://instagram.com/topsalon" class="btn btn-outline">Instagram</a>
+                            <a href="https://wa.me/5555550100" class="btn btn-outline">WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Direction 10: TopSalon Hero - FreshCut Inspired -->
+        <div class="direction freshcut-hero" data-index="9" data-name="TopSalon Hero - FreshCut Inspired">
+            <div class="direction-meta">
+                <div class="meta-title">Design Philosophy</div>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <h4>Personality</h4>
+                        <p>Confident, welcoming, editorial - quality craftsmanship speaks loudly</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Layout</h4>
+                        <p>55/45 split, "TOPSALON" wordmark spans both panels, vertical "MASTER BARBERS"</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Hierarchy</h4>
+                        <p>Bold typography first, visual storytelling second, minimal chrome</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Best For</h4>
+                        <p>TopSalon's hero section - clean, modern, lets work quality shine</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="hero">
+                <div class="panel-left" aria-hidden="true"></div>
+                <div class="panel-right" aria-hidden="true">
+                    <div class="inset-frame"></div>
+                </div>
+                <div class="hero-title" aria-label="TopSalon">
+                    <span>TOPSALON</span>
+                </div>
+                <div class="composition-notes">
+                    <strong>TopSalon Brand Application:</strong> "TOPSALON" replaces "FRESHCUT" in the same ultra-condensed Didone serif, maintaining the editorial impact. Vertical "MASTER BARBERS" echoes the craftsmanship promise. This hero captures the confident, welcoming aesthetic—quality work speaks through bold typography and visual storytelling. Contact options (phone, Instagram, WhatsApp) integrated below hero in subsequent sections.
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        const directions = document.querySelectorAll('.direction');
+        let currentIndex = 0;
+
+        const directionData = [
+            { name: 'Bold Confidence', personality: 'Strong, confident, no-nonsense' },
+            { name: 'Spacious Elegance', personality: 'Calm, refined, welcoming' },
+            { name: 'Gallery First', personality: 'Work speaks louder than words' },
+            { name: 'Side Navigation Modern', personality: 'Modern app-like, tech-forward' },
+            { name: 'Minimal Centered', personality: 'Understated confidence' },
+            { name: 'Service Cards Hero', personality: 'Service-focused, clear value' },
+            { name: 'Split Screen Impact', personality: 'Bold asymmetry, editorial' },
+            { name: 'FreshCut-Inspired Dynamic Split', personality: 'Visual storytelling, editorial impact' },
+            { name: 'Work Portfolio Focus', personality: 'Portfolio-first, visual grid' },
+            { name: 'TopSalon Hero - FreshCut Inspired', personality: 'Confident editorial impact' }
+        ];
+
+        function navigate(delta) {
+            const newIndex = currentIndex + delta;
+            if (newIndex >= 0 && newIndex < directions.length) {
+                showDirection(newIndex);
+            }
+        }
+
+        function showDirection(index) {
+            directions[currentIndex].classList.remove('active');
+            directions[index].classList.add('active');
+            currentIndex = index;
+
+            // Update controls
+            document.getElementById('directionNumber').textContent = `Direction ${index + 1} of ${directions.length}`;
+            document.getElementById('directionName').textContent = directionData[index].name;
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === directions.length - 1;
+
+            // Update thumbnails
+            document.querySelectorAll('.thumbnail').forEach((thumb, i) => {
+                thumb.classList.toggle('active', i === index);
+            });
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Create thumbnail navigation
+        const thumbnailNav = document.getElementById('thumbnailNav');
+        directions.forEach((_, index) => {
+            const thumb = document.createElement('div');
+            thumb.className = 'thumbnail' + (index === 0 ? ' active' : '');
+            thumb.onclick = () => showDirection(index);
+            thumb.title = directionData[index].name;
+            thumbnailNav.appendChild(thumb);
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') navigate(-1);
+            if (e.key === 'ArrowRight') navigate(1);
+        });
+    </script>
+</body>
+</html>
