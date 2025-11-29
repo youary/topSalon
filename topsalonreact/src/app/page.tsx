@@ -7,13 +7,6 @@ import { Container, Section, SectionHeader } from "@/components/layout/section";
 import { TopSalonNavbar } from "@/components/top-salon-navbar";
 import { TestimonialsMarquee, type Testimonial } from "@/components/testimonials-marquee";
 
-const navLinks = [
-  { label: "Gallery", href: "#gallery" },
-  { label: "Team", href: "#team" },
-  { label: "Services", href: "#services" },
-  { label: "Contact", href: "#contact" },
-];
-
 const galleryMedia: BentoMediaItem[] = [
   {
     id: 1,
@@ -379,10 +372,103 @@ function StarIcon() {
   );
 }
 
-export default function Home() {
+const translations = {
+  en: {
+    nav: { gallery: "Gallery", team: "Team", services: "Services", contact: "Contact", book: "Book Now", toggle: "Deutsch" },
+    gallery: {
+      eyebrow: "Beyond the slider",
+      title: "See the craft from every angle.",
+      subtitle: "Scroll the bento grid to meet more real guests, filmed and photographed between appointments.",
+    },
+    testimonials: {
+      title: "Regulars keep us honest.",
+      link: "Meet the barbers behind the hype →",
+    },
+    team: {
+      eyebrow: "The crew",
+      title: "Barbers who cut with intent.",
+      desc: "Each barber specialises in a craft lane so you get mastery, not multitasking.",
+      ownerCta: "Reserve time with",
+      memberCta: "Ask for",
+    },
+    services: {
+      eyebrow: "Services & Pricing",
+      title: "Choose your barber, find your service.",
+      subtitle: "Founder-led sessions and crew classics share the same standards: clear consults, clean craft, and take-home guidance.",
+    },
+    contact: {
+      eyebrow: "Visit Us",
+      title: "Where blades meet brass.",
+      desc: "Drop by our warehouse loft in the Old Market District. Parking is on-site, and we keep fresh espresso on tap.",
+      book: "Book before you arrive →",
+      directions: "6 minutes from Heuston Station. Enter off Barrow Street; look for the brass placard.",
+      mapCta: "Open in Maps",
+    },
+    footer: {
+      eyebrow: "Ready when you are",
+      title: "Secure your next brass-level cut.",
+      book: "Book your cut",
+      whatsapp: "WhatsApp the desk",
+    },
+  },
+  de: {
+    nav: { gallery: "Galerie", team: "Team", services: "Leistungen", contact: "Kontakt", book: "Termin buchen", toggle: "English" },
+    gallery: {
+      eyebrow: "Mehr als ein Slider",
+      title: "Sieh das Handwerk aus jedem Blickwinkel.",
+      subtitle: "Scrolle durch das Bento-Grid und entdecke echte Gäste – gefilmt und fotografiert zwischen Terminen.",
+    },
+    testimonials: {
+      title: "Stammkunden halten uns ehrlich.",
+      link: "Lerne die Barbiere hinter dem Hype kennen →",
+    },
+    team: {
+      eyebrow: "Das Team",
+      title: "Barbiere, die mit Intention schneiden.",
+      desc: "Jeder Barbier spezialisiert sich auf einen Schwerpunkt – Meisterschaft statt Multitasking.",
+      ownerCta: "Termin mit",
+      memberCta: "Frage nach",
+    },
+    services: {
+      eyebrow: "Leistungen & Preise",
+      title: "Wähle deinen Barber, finde deinen Service.",
+      subtitle: "Founder-geführte Termine und Team-Slots mit denselben Standards: klare Beratung, sauberes Handwerk, klare Pflegehinweise.",
+    },
+    contact: {
+      eyebrow: "Besuch uns",
+      title: "Wo Klingen auf Brass treffen.",
+      desc: "Komm in unser Loft im Herzen Nürnbergs. Parkplätze sind vor Ort, Espresso auch.",
+      book: "Buche, bevor du kommst →",
+      directions: "6 Minuten vom Hauptbahnhof. Eingang über Färberstraße – halte Ausschau nach dem Brass-Schild.",
+      mapCta: "In Maps öffnen",
+    },
+    footer: {
+      eyebrow: "Bereit, wenn du es bist",
+      title: "Sichere dir deinen nächsten Cut auf Brass-Level.",
+      book: "Termin buchen",
+      whatsapp: "WhatsApp an den Desk",
+    },
+  },
+};
+
+export default function Home({ searchParams }: { searchParams?: { lang?: string } }) {
+  const lang = searchParams?.lang === "de" ? "de" : "en";
+  const t = translations[lang];
+  const nextLang = lang === "de" ? "en" : "de";
+  const navLinks = [
+    { label: t.nav.gallery, href: `#gallery` },
+    { label: t.nav.team, href: `#team` },
+    { label: t.nav.services, href: `#services` },
+    { label: t.nav.contact, href: `#contact` },
+  ];
+
   return (
     <div>
-      <TopSalonNavbar navLinks={navLinks} />
+      <TopSalonNavbar
+        navLinks={navLinks}
+        bookLabel={t.nav.book}
+        langToggle={{ href: `/?lang=${nextLang}#home`, label: t.nav.toggle }}
+      />
 
       <main>
         <Section id="home" className="ts-hero-section relative overflow-hidden">
@@ -404,6 +490,7 @@ export default function Home() {
               <div className="ts-hero-wordmark-wrap">
                 <div className="ts-hero-wordmark-text">TOPSALON</div>
                 <div className="ts-hero-vertical">BARBERSHOP</div>
+                <div className="ts-hero-city">IM HERZEN NÜRNBERGS</div>
               </div>
             </div>
           </div>
@@ -456,13 +543,16 @@ export default function Home() {
               </Link>
             </div>
 
-            <article className="grid gap-6 rounded-[18px] border border-[rgba(var(--bone-rgb),0.08)] bg-[var(--bg-surface)] p-6 lg:grid-cols-[0.55fr_0.45fr] lg:items-center">
-              <div className="relative w-full overflow-hidden rounded-[14px]" style={{ aspectRatio: "3 / 4" }}>
+            <article className="grid gap-6 p-0 lg:grid-cols-[0.35fr_0.65fr] lg:items-center">
+              <div
+                className="relative w-full"
+                style={{ aspectRatio: "3 / 3.8", maxWidth: "360px", width: "100%", margin: "0 auto" }}
+              >
                 <Image
                   src={owner.image}
                   alt={`${owner.name}, ${owner.role}`}
                   fill
-                  className="object-cover transition-transform duration-700 ease-out hover:scale-105"
+                  className="object-cover"
                   sizes="(min-width: 1024px) 420px, 90vw"
                   priority
                 />
@@ -487,22 +577,27 @@ export default function Home() {
               {team.map((member) => (
                 <article
                   key={member.name}
-                  className="rounded-[12px] border border-[rgba(var(--bone-rgb),0.08)] bg-[var(--bg-surface)] p-6 transition hover:border-[var(--accent-primary)] hover:-translate-y-1"
+                  className="flex flex-col gap-3"
                 >
-                  <div className="flex flex-col gap-2">
-                    <span className="text-2xl font-semibold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
-                      {member.name}
-                    </span>
-                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent-primary)]">
-                      {member.role}
-                    </span>
-                    <p className="text-sm text-[var(--text-secondary)]">{member.specialty}</p>
+                  <div className="relative w-full" style={{ aspectRatio: "3 / 3.6" }}>
+                    <div className="absolute inset-0" style={{ background: "linear-gradient(140deg, rgba(var(--bone-rgb),0.08), rgba(var(--obsidian-rgb),0.85))" }} />
+                    <div className="relative flex h-full flex-col items-center justify-center gap-2 p-6">
+                      <span className="ts-eyebrow">{member.role}</span>
+                      <span
+                        style={{
+                          fontFamily: "var(--font-display)",
+                          fontSize: "24px",
+                          color: "var(--text-primary)",
+                        }}
+                      >
+                        {member.name}
+                      </span>
+                    </div>
                   </div>
-                  <div className="mt-4">
-                    <Link href="#scheduler" className="ts-link inline-flex items-center gap-2">
-                      Ask for {member.name.split(" ")[0]} →
-                    </Link>
-                  </div>
+                  <p className="text-sm text-[var(--text-secondary)]">{member.specialty}</p>
+                  <Link href="#scheduler" className="ts-link inline-flex items-center gap-2">
+                    Ask for {member.name.split(" ")[0]} →
+                  </Link>
                 </article>
               ))}
             </div>
@@ -567,106 +662,26 @@ export default function Home() {
           </Container>
         </Section>
 
-        <Section id="scheduler">
-          <Container className="flex flex-col gap-8">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <div>
-                <span className="ts-eyebrow">Scheduler</span>
-                <h2>Pick your seat.</h2>
-                <p>Arrow keys move the grid; press enter to select a slot.</p>
-              </div>
-              <span className="ts-divider-chip" style={{ borderColor: "rgba(var(--shear-red-rgb), 0.5)" }}>
-                Updated daily at 09:00
-              </span>
-            </div>
-            <div
-              role="grid"
-              aria-label="Available appointment times"
-              className="flex flex-col gap-6"
-              tabIndex={0}
-            >
-              {scheduler.map((day) => (
-                <div key={day.date} role="row">
-                  <div className="flex flex-col gap-3 md:grid md:grid-cols-[140px_1fr] md:items-center">
-                    <div>
-                      <span className="ts-label" style={{ color: "var(--text-secondary)" }}>
-                        {day.label}
-                      </span>
-                      <div
-                        style={{
-                          fontFamily: "var(--font-signage)",
-                          fontSize: "24px",
-                          color: "var(--text-primary)",
-                        }}
-                      >
-                        {day.date}
-                      </div>
-                    </div>
-                    <div className="flex flex-wrap gap-3" role="gridcell">
-                      {day.slots.map((slot) => (
-                        <button
-                          key={`${day.date}-${slot.time}`}
-                          type="button"
-                          className="ts-slot"
-                          data-state={slot.state}
-                          aria-label={`${day.date} at ${slot.time}`}
-                          aria-pressed={slot.state === "selected"}
-                          disabled={slot.state === "unavailable" || slot.state === "past"}
-                        >
-                          {slot.time}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="flex flex-wrap gap-4 text-sm" style={{ color: "var(--text-secondary)" }}>
-              <span className="inline-flex items-center gap-2">
-                <span className="ts-slot" data-state="selected" aria-hidden>
-                  &nbsp;
-                </span>
-                Selected
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="ts-slot" data-state="available" aria-hidden>
-                  &nbsp;
-                </span>
-                Available
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="ts-slot" data-state="unavailable" aria-hidden>
-                  &nbsp;
-                </span>
-                Unavailable
-              </span>
-            </div>
-            <div className="flex justify-end">
-              <Link href="#contact" className="ts-link">
-                See how to get here →
-              </Link>
-            </div>
-          </Container>
-        </Section>
-
         <Section id="contact">
-          <Container className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-            <div className="flex flex-col gap-5">
-              <span className="ts-eyebrow">Visit Us</span>
-              <h2>Where blades meet brass.</h2>
-              <p>Drop by our warehouse loft in the Old Market District. Parking is on-site, and we keep fresh espresso on tap.</p>
-              <dl className="grid gap-3 text-sm" style={{ color: "var(--text-secondary)" }}>
+          <Container className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="flex flex-col gap-5 rounded-[16px] border border-[rgba(var(--bone-rgb),0.08)] bg-[var(--bg-surface)] p-6">
+              <div className="flex flex-col gap-2">
+                <span className="ts-eyebrow">Visit Us</span>
+                <h2>Where blades meet brass.</h2>
+                <p>Drop by our warehouse loft in the Old Market District. Parking is on-site, and we keep fresh espresso on tap.</p>
+              </div>
+              <dl className="grid gap-3 text-sm text-[var(--text-secondary)]">
                 <div>
-                  <dt className="ts-label">Address</dt>
-                  <dd>142 Kingsley Yard, Old Market, Dublin 8</dd>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent-primary)]">Address</dt>
+                  <dd className="m-0 text-[var(--text-primary)]">Färberstraße 54, 90402, Nürnberg, Germany</dd>
                 </div>
                 <div>
-                  <dt className="ts-label">Contact</dt>
-                  <dd>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent-primary)]">Contact</dt>
+                  <dd className="m-0">
                     <a className="ts-link" href="tel:+35318001234">
                       +353 1 800 1234
                     </a>{" "}
-                    ·
+                    ·{" "}
                     <a className="ts-link" href="mailto:hello@topsalon.ie">
                       hello@topsalon.ie
                     </a>
@@ -674,45 +689,51 @@ export default function Home() {
                 </div>
               </dl>
               <div className="flex flex-col gap-2">
-                <span className="ts-label">Hours</span>
-                <ul className="grid gap-2 text-sm" style={{ color: "var(--text-secondary)" }}>
-                  {hours.map((entry) => (
-                    <li key={entry.day} className="flex items-center justify-between">
-                      <span>{entry.day}</span>
-                      <span>{entry.time}</span>
-                    </li>
-                  ))}
+                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent-primary)]">Hours</span>
+                <ul className="grid gap-2 text-sm text-[var(--text-secondary)]">
+                  <li className="grid grid-cols-[1fr_auto]">
+                    <span>Mon – Fri</span>
+                    <span>10:00 – 20:00</span>
+                  </li>
+                  <li className="grid grid-cols-[1fr_auto]">
+                    <span>Sat</span>
+                    <span>10:00 – 19:00</span>
+                  </li>
+                  <li className="grid grid-cols-[1fr_auto]">
+                    <span>Sun</span>
+                    <span>Closed</span>
+                  </li>
                 </ul>
               </div>
               <Link href="#home" className="ts-link">
                 Book before you arrive →
               </Link>
             </div>
-            <div className="relative overflow-hidden rounded-[var(--radius-sm)] border ts-border-default">
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(135deg, rgba(var(--bone-rgb), 0.06), rgba(var(--obsidian-rgb), 0.85)), url('data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='rgba(255,255,255,0.03)'/%3E%3C/svg%3E')",
-                  backgroundSize: "cover",
-                }}
-              />
-              <div className="relative flex h-full flex-col justify-between p-8" style={{ minHeight: "280px" }}>
+            <div className="relative overflow-hidden rounded-[16px] border border-[rgba(var(--bone-rgb),0.12)]">
+              <div className="absolute inset-0">
+                <iframe
+                  title="TopSalon location"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2593.9358444882596!2d11.069183277010334!3d49.44792955903791!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479f57a835434d4d%3A0xfba938ebd99d6f67!2sTop%20Salon%20-%20N%C3%BCrnberg!5e0!3m2!1sde!2sde!4v1764427541396!5m2!1sde!2sde"
+                  style={{ border: 0, width: "100%", height: "100%" }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(11,11,12,0.35)] to-transparent" />
+              <div className="relative flex h-full flex-col justify-between p-6" style={{ minHeight: "300px" }}>
                 <div>
-                  <span className="ts-label">Directions</span>
-                  <p className="mt-3">
-                    6 minutes from Heuston Station. Enter off Barrow Street; look for the brass placard.
-                  </p>
+                
                 </div>
-              <a
-                href="https://maps.google.com/?q=TopSalon"
-                target="_blank"
-                rel="noreferrer"
-                className="ts-cta-secondary"
-                style={{ alignSelf: "flex-start" }}
-              >
-                Open in Maps
-              </a>
+                <Link
+                  href="https://maps.google.com/?q=TopSalon"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="ts-cta-secondary"
+                  style={{ alignSelf: "flex-start" }}
+                >
+                  Open in Maps
+                </Link>
               </div>
             </div>
           </Container>

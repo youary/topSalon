@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { Menu, Phone, X } from "lucide-react";
 
 import { BookingModal } from "@/components/booking-modal";
-import { CrestIcon } from "@/components/crest-icon";
 
 type NavLink = {
   label: string;
@@ -15,10 +14,18 @@ type NavLink = {
 
 interface TopSalonNavbarProps {
   navLinks: NavLink[];
+  bookLabel?: string;
+  langToggle?: {
+    href: string;
+    label: string;
+    ariaLabel?: string;
+  };
 }
 
 export function TopSalonNavbar({
   navLinks,
+  bookLabel = "Book Now",
+  langToggle,
 }: TopSalonNavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
@@ -38,7 +45,13 @@ export function TopSalonNavbar({
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="border-b border-[rgba(var(--asphalt-rgb),0.85)] bg-[rgba(var(--obsidian-rgb),0.95)] backdrop-blur-xl">
-        <div className="ts-container flex h-[72px] items-center justify-between gap-4">
+        <div
+          className="flex h-[72px] w-full items-center justify-between gap-4"
+          style={{
+            paddingLeft: "clamp(24px, 7vw, 60px)",
+            paddingRight: "clamp(24px, 7vw, 96px)",
+          }}
+        >
           <Brand onNavigate={() => setMobileOpen(false)} />
 
           <nav className="hidden items-center gap-8 text-sm font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)] lg:flex">
@@ -54,13 +67,24 @@ export function TopSalonNavbar({
           </nav>
 
           <div className="flex items-center gap-3">
+            {langToggle ? (
+              <Link
+                href={langToggle.href}
+                aria-label={langToggle.ariaLabel ?? langToggle.label}
+                className="hidden text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] lg:inline-block"
+              >
+                {langToggle.label}
+              </Link>
+            ) : null}
             <button
               type="button"
               onClick={openBooking}
               className="hidden min-h-[44px] items-center gap-2 rounded-[10px] border-2 border-[var(--accent-primary)] px-5 py-2 text-sm font-semibold uppercase tracking-[0.08em] text-[var(--bone)] transition hover:bg-[var(--accent-primary)] hover:text-[var(--text-inverse)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)] lg:inline-flex"
+              
             >
               <Phone className="h-4 w-4" aria-hidden />
-              Book Now
+              {bookLabel}
+              
             </button>
 
             <button
@@ -99,13 +123,23 @@ export function TopSalonNavbar({
                 ))}
               </nav>
               <div className="flex flex-col gap-4">
+                {langToggle ? (
+                  <Link
+                    href={langToggle.href}
+                    aria-label={langToggle.ariaLabel ?? langToggle.label}
+                    className="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--text-secondary)]"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {langToggle.label}
+                  </Link>
+                ) : null}
                 <button
                   type="button"
                   onClick={openBooking}
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border-2 border-[var(--accent-primary)] px-5 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-[var(--bone)] transition hover:bg-[var(--accent-primary)] hover:text-[var(--text-inverse)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
                 >
                   <Phone className="h-5 w-5" aria-hidden />
-                  Book Now
+                  {bookLabel}
                 </button>
                 <p className="text-sm text-[var(--text-secondary)]">
                   Call, DM, or WhatsApp anytime. Bookings stay visible across the site.
@@ -126,24 +160,26 @@ function Brand({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <Link
       href="#home"
-      className="flex items-center gap-3"
+      className="flex items-center gap-2"
       onClick={onNavigate}
     >
-      <span
-        className="flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(var(--shear-red-rgb),0.45)] text-[var(--accent-primary)]"
-      >
-        <CrestIcon width={26} />
-      </span>
-      <div>
-        <span className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)]">
-          Topsalon
-        </span>
-        <p
-          className="m-0 text-sm"
-          style={{ color: "var(--text-secondary)" }}
-        >
-          Gallery · Team · Services · Contact
-        </p>
+      <div className="flex flex-col gap-1">
+        <div className="relative flex items-end gap-2">
+          <span
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: "43px",
+              letterSpacing: "-0.06em",
+              textTransform: "uppercase",
+              color: "var(--text-primary)",
+              lineHeight: 1,
+            }}
+          >
+            Topsalon
+          </span>
+          
+        </div>
+        
       </div>
     </Link>
   );

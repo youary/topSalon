@@ -38,8 +38,6 @@ function Card({ t }: { t: Testimonial }) {
       className="min-w-[280px] max-w-[320px] flex-shrink-0 rounded-[var(--radius-sm)] border border-[rgba(var(--bone-rgb),0.18)] bg-[rgba(var(--obsidian-rgb),0.55)] p-4 shadow-sm"
       style={{
         boxShadow: "0 1px 0 rgba(var(--fade-rgb),0.2) inset",
-        opacity: 0,
-        transform: "translateY(100px)",
       }}
     >
       <div className="flex items-center justify-between gap-3">
@@ -82,17 +80,15 @@ export function TestimonialsMarquee({
       const cards = gsap.utils.toArray<HTMLElement>("[data-testimonial-card]");
       if (!cards.length) return;
 
-      gsap.set(cards, { opacity: 0, y: 100 });
-
       const rows = [
         cards.filter((_, idx) => idx % 2 === 0),
         cards.filter((_, idx) => idx % 2 === 1),
       ];
 
-      gsap.to(rows[0], {
-        opacity: 1,
-        y: 0,
-        duration: 1.6,
+      gsap.from(rows[0], {
+        opacity: 0,
+        y: 80,
+        duration: 1.2,
         ease: "power2.out",
         stagger: 0.12,
         scrollTrigger: {
@@ -102,9 +98,9 @@ export function TestimonialsMarquee({
         },
       });
 
-      gsap.to(rows[1], {
-        opacity: 1,
-        y: 0,
+      gsap.from(rows[1], {
+        opacity: 0,
+        y: 80,
         duration: 1,
         ease: "power2.out",
         stagger: 0.1,
