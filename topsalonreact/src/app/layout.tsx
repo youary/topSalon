@@ -1,21 +1,14 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Oswald, Inter } from "next/font/google";
+import { Montserrat, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
-const display = Cormorant_Garamond({
-  weight: ["400", "500", "600", "700"],
+const display = Playfair_Display({
+  weight: ["600", "700"],
   subsets: ["latin"],
   variable: "--font-display",
 });
 
-const signage = Oswald({
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
-  variable: "--font-signage",
-  display: "swap",
-});
-
-const body = Inter({
+const body = Montserrat({
   weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
   variable: "--font-body",
@@ -35,7 +28,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${display.variable} ${signage.variable} ${body.variable}`}>
+      <body className={`${display.variable} ${body.variable}`}>
         {children}
       </body>
     </html>

@@ -3,16 +3,15 @@ import Link from "next/link";
 
 import { BentoGrid, type BentoMediaItem } from "@/components/mvpblocks/bento-grid-1";
 import { CrestIcon } from "@/components/crest-icon";
-import { FlipWords } from "@/components/flip-words";
+import { Container, Section, SectionHeader } from "@/components/layout/section";
 import { TopSalonNavbar } from "@/components/top-salon-navbar";
 import { TestimonialsMarquee, type Testimonial } from "@/components/testimonials-marquee";
 
 const navLinks = [
-  { label: "Home", href: "#home" },
   { label: "Gallery", href: "#gallery" },
-  { label: "Our Offer", href: "#offer" },
   { label: "Team", href: "#team" },
-  { label: "Visit", href: "#visit" },
+  { label: "Services", href: "#services" },
+  { label: "Contact", href: "#contact" },
 ];
 
 const galleryMedia: BentoMediaItem[] = [
@@ -58,7 +57,7 @@ const galleryMedia: BentoMediaItem[] = [
     containerClassName: "bg-transparent h-full flex items-center justify-center",
     overlay: false,
     span: "hidden sm:block lg:col-start-3 lg:col-span-1 lg:row-start-2 lg:row-span-2",
-    cardStyle: { height : "100%" },
+    cardStyle: { height: "100%" },
   },
   {
     id: 4,
@@ -386,149 +385,49 @@ export default function Home() {
       <TopSalonNavbar navLinks={navLinks} />
 
       <main>
-        <section
-          id="home"
-          className="ts-section hero-fixed h-screen bg-fixed bg-cover relative flex items-center"
-          style={{
-            paddingBlockStart: "calc(var(--space-10) / 2)",
-            backgroundImage:
-              "linear-gradient(180deg, rgba(11,11,12,0.85) 0%, rgba(11,11,12,0.6) 55%, rgba(11,11,12,0.85) 100%), url('/TopSalonMedia/TopSalonPics/neu-oeffnung.jpg')",
-            backgroundPosition: "center 450px",
-          }}
-        >
-          <div className="ts-container relative z-10 flex flex-col items-center gap-6 text-center">
-            <div className="flex flex-col items-center gap-6">
-              <span className="ts-eyebrow">Cuts with character.</span>
-              <div className="flex flex-col items-center">
-                <h1 className="flex flex-col gap-2 leading-tight text-left">
-                  <span className="inline-flex items-baseline gap-2">
-                    <span>Choose</span>
-                    <FlipWords
-                      words={["thoughtful", "grounded", "restful"]}
-                      className="tracking-tight text-[var(--accent-primary)]"
-                    />
-                  </span>
-                  <span>barbering that keeps pace with you.</span>
-                </h1>
+        <Section id="home" className="ts-hero-section relative overflow-hidden">
+          <div className="ts-hero-grid">
+            <div className="ts-hero-left" />
+            <div className="ts-hero-right">
+              <div className="ts-hero-frame">
+                <Image
+                  src="/TopSalonMedia/TopSalonPics/986x923.jpg"
+                  alt="Fresh cut result"
+                  fill
+                  className="object-cover"
+                  sizes="(min-width: 1024px) 680px, 100vw"
+                  priority
+                />
               </div>
-              <p className="max-w-2xl">
-                Old-world craft. New-school finish. Every appointment begins with a personal consult and ends with a style gameplan you can sustain.
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-4">
-                <Link href="#scheduler" className="ts-cta-primary">
-                  Reserve 14:30 slot
-                </Link>
-                <Link
-                  href="#offer"
-                  className="ts-cta-secondary"
-                  style={{ borderColor: "rgba(var(--shear-red-rgb), 0.5)" }}
-                >
-                  Browse our offer
-                </Link>
-              </div>
-              <div className="flex flex-wrap justify-center gap-4 text-sm" style={{ color: "var(--text-secondary)" }}>
-                <span className="inline-flex items-center gap-2">
-                  <svg
-                    aria-hidden
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    style={{ color: "var(--accent-primary)" }}
-                  >
-                    <path d="M5 12l4 4 10-10" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  Razor-finish guarantee
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <svg
-                    aria-hidden
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    style={{ color: "var(--accent-primary)" }}
-                  >
-                    <path d="M4 7h16" />
-                    <path d="M4 12h16" />
-                    <path d="M4 17h16" />
-                  </svg>
-                  Tailored aftercare notes
-                </span>
+            </div>
+            <div className="ts-hero-wordmark-layer" aria-hidden>
+              <div className="ts-hero-wordmark-wrap">
+                <div className="ts-hero-wordmark-text">TOPSALON</div>
+                <div className="ts-hero-vertical">BARBERSHOP</div>
               </div>
             </div>
           </div>
-        </section>
+        </Section>
 
-        <section
+        <Section
           id="gallery"
-          className="ts-section"
           style={{
             background: "linear-gradient(180deg, rgba(var(--obsidian-rgb), 0.75) 0%, rgba(var(--obsidian-rgb), 0.25) 100%)",
           }}
         >
-          <div className="ts-container flex flex-col gap-10">
-            <div className="max-w-3xl space-y-4">
-              <span className="ts-eyebrow">Beyond the slider</span>
-              <h2>See the craft from every angle.</h2>
-              <p>
-                Scroll the bento grid to meet more real guests, filmed and photographed between appointments.
-              </p>
-            </div>
+          <Container className="flex flex-col gap-10">
+            <SectionHeader
+              eyebrow="Beyond the slider"
+              title="See the craft from every angle."
+              subtitle="Scroll the bento grid to meet more real guests, filmed and photographed between appointments."
+              align="left"
+            />
             <BentoGrid items={galleryMedia} className="mx-auto w-full max-w-[1120px]" />
-          </div>
-        </section>
+          </Container>
+        </Section>
 
-        <section id="offer" className="ts-section">
-          <div className="ts-container flex flex-col gap-10">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-              <div className="flex-1">
-                <span className="ts-eyebrow">Our offer</span>
-                <h2>Choose the lane that matches your ritual.</h2>
-                <p>
-                  From founder-led appointments to crew classics, each service keeps consultation, craft, and aftercare front and center.
-                </p>
-              </div>
-              <Link href="#scheduler" className="ts-link">
-                Open the scheduler →
-              </Link>
-            </div>
-            <div className="ts-offer-grid">
-              {offerCategories.map((category) => (
-                <article key={category.id} className="ts-offer-board">
-                  <header className="ts-offer-header">
-                    <span className="ts-offer-label">{category.label}</span>
-                    <p>{category.tagline}</p>
-                  </header>
-                  <div className="ts-offer-list">
-                    {category.services.map((service, index) => (
-                      <div key={`${category.id}-${service.name}-${index}`} className="ts-offer-item">
-                        <div className="ts-offer-item-copy">
-                          <h3>{service.name}</h3>
-                          <p>{service.description}</p>
-                          {service.duration ? (
-                            <span className="ts-offer-duration">{service.duration}</span>
-                          ) : null}
-                        </div>
-                        <div className="ts-offer-price">{service.price}</div>
-                      </div>
-                    ))}
-                  </div>
-                  <Link href="#scheduler" className="ts-link ts-offer-cta">
-                    Book from this lane →
-                  </Link>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="testimonials" className="ts-section">
-          <div className="ts-container flex flex-col gap-6">
+        <Section id="testimonials">
+          <Container className="flex flex-col gap-6">
             <div className="flex items-end justify-between">
               <div className="flex flex-col gap-2">
                 <span className="ts-eyebrow">Social proof</span>
@@ -539,11 +438,11 @@ export default function Home() {
               </Link>
             </div>
             <TestimonialsMarquee row1={testimonialsRow1} row2={testimonialsRow2} duration={48} />
-          </div>
-        </section>
+          </Container>
+        </Section>
 
-        <section id="team" className="ts-section">
-          <div className="ts-container flex flex-col gap-8">
+        <Section id="team">
+          <Container className="flex flex-col gap-10">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <span className="ts-eyebrow">The crew</span>
@@ -556,106 +455,50 @@ export default function Home() {
                 Ask for your barber →
               </Link>
             </div>
-            <div className="flex justify-center">
-              <article
-                className="ts-card group flex w-full max-w-sm flex-col text-center"
-                style={{ padding: 0, overflow: "hidden" }}
-              >
-                <div
-                  className="relative w-full"
-                  style={{ aspectRatio: "3 / 4" }}
-                >
-                  <Image
-                    src={owner.image}
-                    alt={`${owner.name}, ${owner.role}`}
-                    fill
-                    className="object-cover transition-transform ease-out group-hover:scale-105"
-                    style={{ transitionDuration: "1000ms" }}
-                    priority
-                    sizes="(min-width: 1024px) 320px, 80vw"
-                  />
+
+            <article className="grid gap-6 rounded-[18px] border border-[rgba(var(--bone-rgb),0.08)] bg-[var(--bg-surface)] p-6 lg:grid-cols-[0.55fr_0.45fr] lg:items-center">
+              <div className="relative w-full overflow-hidden rounded-[14px]" style={{ aspectRatio: "3 / 4" }}>
+                <Image
+                  src={owner.image}
+                  alt={`${owner.name}, ${owner.role}`}
+                  fill
+                  className="object-cover transition-transform duration-700 ease-out hover:scale-105"
+                  sizes="(min-width: 1024px) 420px, 90vw"
+                  priority
+                />
+              </div>
+              <div className="flex flex-col gap-3 lg:pl-6">
+                <div className="flex flex-col gap-1">
+                  <span className="text-3xl font-semibold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
+                    {owner.name}
+                  </span>
+                  <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent-primary)]">
+                    {owner.role}
+                  </span>
                 </div>
-                <div
-                  className="flex flex-col items-center gap-3"
-                  style={{
-                    padding: "var(--space-6)",
-                    paddingTop: "var(--space-5)",
-                  }}
-                >
-                  <div className="flex flex-col gap-1">
-                    <span
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "28px",
-                        color: "var(--text-primary)",
-                      }}
-                    >
-                      {owner.name}
-                    </span>
-                    <span className="ts-text-secondary text-sm">{owner.role}</span>
-                  </div>
-                  <p
-                    className="text-sm"
-                    style={{ color: "var(--text-secondary)", margin: 0 }}
-                  >
-                    {owner.specialty}
-                  </p>
-                  <Link href="#scheduler" className="ts-link inline-flex items-center gap-2">
-                    Reserve time with {owner.name.split(" ")[0]} →
-                  </Link>
-                </div>
-              </article>
-            </div>
-            <div className="ts-grid-auto">
+                <p className="text-base text-[var(--text-secondary)]">{owner.specialty}</p>
+                <Link href="#scheduler" className="ts-link inline-flex items-center gap-2">
+                  Reserve time with {owner.name.split(" ")[0]} →
+                </Link>
+              </div>
+            </article>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {team.map((member) => (
                 <article
                   key={member.name}
-                  className="ts-card group flex flex-col text-center"
-                  style={{ padding: 0, overflow: "hidden" }}
+                  className="rounded-[12px] border border-[rgba(var(--bone-rgb),0.08)] bg-[var(--bg-surface)] p-6 transition hover:border-[var(--accent-primary)] hover:-translate-y-1"
                 >
-                  <div
-                    className="relative w-full"
-                    style={{ aspectRatio: "3 / 4" }}
-                    role="img"
-                    aria-label={`Barber ${member.name}, ${member.specialty}`}
-                  >
-                    <div
-                      className="absolute inset-0 transition-transform ease-out group-hover:scale-105"
-                      style={{ transitionDuration: "1000ms" }}
-                    >
-                      <div
-                        className="ts-portrait"
-                        style={{ width: "100%", height: "100%", aspectRatio: "auto" }}
-                      >
-                        <span className="ts-portrait__mask" aria-hidden />
-                      </div>
-                    </div>
+                  <div className="flex flex-col gap-2">
+                    <span className="text-2xl font-semibold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
+                      {member.name}
+                    </span>
+                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent-primary)]">
+                      {member.role}
+                    </span>
+                    <p className="text-sm text-[var(--text-secondary)]">{member.specialty}</p>
                   </div>
-                  <div
-                    className="flex flex-col items-center gap-3"
-                    style={{
-                      padding: "var(--space-6)",
-                      paddingTop: "var(--space-5)",
-                    }}
-                  >
-                    <div className="flex flex-col gap-1">
-                      <span
-                        style={{
-                          fontFamily: "var(--font-display)",
-                          fontSize: "28px",
-                          color: "var(--text-primary)",
-                        }}
-                      >
-                        {member.name}
-                      </span>
-                      <span className="ts-text-secondary text-sm">{member.role}</span>
-                    </div>
-                    <p
-                      className="text-sm"
-                      style={{ color: "var(--text-secondary)", margin: 0 }}
-                    >
-                      {member.specialty}
-                    </p>
+                  <div className="mt-4">
                     <Link href="#scheduler" className="ts-link inline-flex items-center gap-2">
                       Ask for {member.name.split(" ")[0]} →
                     </Link>
@@ -663,16 +506,69 @@ export default function Home() {
                 </article>
               ))}
             </div>
-            <div className="flex justify-end">
+          </Container>
+        </Section>
+
+        <Section id="services">
+          <Container className="flex flex-col gap-10">
+            <SectionHeader
+              eyebrow="Services & Pricing"
+              title="Choose your barber, find your service."
+              subtitle="Founder-led sessions and crew classics share the same standards: clear consults, clean craft, and take-home guidance."
+              align="center"
+            />
+
+            <div className="grid gap-10 md:grid-cols-2">
+              {offerCategories.map((category) => (
+                <article key={category.id} className="flex h-full flex-col gap-4">
+                  <header className="flex flex-col gap-2 text-left">
+                    <h3 className="m-0 text-2xl font-semibold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
+                      {category.label}
+                    </h3>
+                    <p className="text-sm text-[var(--text-secondary)]">{category.tagline}</p>
+                  </header>
+
+                  <div className="flex flex-col gap-2 border-t border-[rgba(var(--asphalt-rgb),0.7)]">
+                    {category.services.map((service, index) => (
+                      <div
+                        key={`${category.id}-${service.name}-${index}`}
+                        className="grid gap-3 border-b border-[rgba(var(--asphalt-rgb),0.5)] py-5 transition hover:bg-[rgba(var(--asphalt-rgb),0.35)] sm:grid-cols-[1fr_auto]"
+                      >
+                        <div className="flex flex-col gap-2">
+                          <div className="flex flex-col gap-1">
+                            <h4 className="m-0 text-lg font-semibold text-[var(--text-primary)]" style={{ fontFamily: "var(--font-body)" }}>
+                              {service.name}
+                            </h4>
+                            <p className="text-sm text-[var(--text-secondary)]">{service.description}</p>
+                          </div>
+                          {service.duration ? (
+                            <span className="text-xs uppercase tracking-[0.08em] text-[rgba(var(--fade-rgb),0.8)]">
+                              {service.duration}
+                            </span>
+                          ) : null}
+                        </div>
+                        <div className="flex items-start justify-start sm:justify-end">
+                          <span className="text-xl font-bold text-[var(--accent-primary)]" style={{ fontFamily: "var(--font-body)" }}>
+                            {service.price}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="flex justify-center">
               <Link href="#scheduler" className="ts-link">
-                Check each barber’s availability →
+                Open the scheduler →
               </Link>
             </div>
-          </div>
-        </section>
+          </Container>
+        </Section>
 
-        <section id="scheduler" className="ts-section">
-          <div className="ts-container flex flex-col gap-8">
+        <Section id="scheduler">
+          <Container className="flex flex-col gap-8">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <span className="ts-eyebrow">Scheduler</span>
@@ -746,21 +642,19 @@ export default function Home() {
               </span>
             </div>
             <div className="flex justify-end">
-              <Link href="#visit" className="ts-link">
+              <Link href="#contact" className="ts-link">
                 See how to get here →
               </Link>
             </div>
-          </div>
-        </section>
+          </Container>
+        </Section>
 
-        <section id="visit" className="ts-section">
-          <div className="ts-container grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+        <Section id="contact">
+          <Container className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
             <div className="flex flex-col gap-5">
-              <span className="ts-eyebrow">Visit us</span>
+              <span className="ts-eyebrow">Visit Us</span>
               <h2>Where blades meet brass.</h2>
-              <p>
-                Drop by our warehouse loft in the Old Market District. Parking is on-site, and we keep fresh espresso on tap.
-              </p>
+              <p>Drop by our warehouse loft in the Old Market District. Parking is on-site, and we keep fresh espresso on tap.</p>
               <dl className="grid gap-3 text-sm" style={{ color: "var(--text-secondary)" }}>
                 <div>
                   <dt className="ts-label">Address</dt>
@@ -799,7 +693,7 @@ export default function Home() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(135deg, rgba(var(--bone-rgb), 0.06), rgba(var(--obsidian-rgb), 0.85)), url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 160 160\'%3E%3Crect width=\'160\' height=\'160\' fill=\'rgba(255,255,255,0.03)\'/%3E%3C/svg%3E')",
+                    "linear-gradient(135deg, rgba(var(--bone-rgb), 0.06), rgba(var(--obsidian-rgb), 0.85)), url('data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='rgba(255,255,255,0.03)'/%3E%3C/svg%3E')",
                   backgroundSize: "cover",
                 }}
               />
@@ -821,8 +715,8 @@ export default function Home() {
               </a>
               </div>
             </div>
-          </div>
-        </section>
+          </Container>
+        </Section>
       </main>
 
       <footer className="mt-[-1px] border-t ts-border-default" style={{ background: "rgba(var(--asphalt-rgb), 0.95)" }}>

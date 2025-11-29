@@ -70,8 +70,11 @@ export function TestimonialsMarquee({
   const repeated1 = [...row1, ...row1];
   const repeated2 = [...row2, ...row2];
   const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const reduceMotion = typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   useEffect(() => {
+    if (reduceMotion) return;
     gsap.registerPlugin(ScrollTrigger);
     if (!wrapperRef.current) return;
 
@@ -121,9 +124,12 @@ export function TestimonialsMarquee({
     <div ref={wrapperRef} className="flex flex-col gap-6">
       <div
         className="ts-marquee-wrapper ts-marquee-mask"
-        style={{ ["--marquee-duration" as any]: `${duration}s` }}
+        style={{
+          ["--marquee-duration" as any]: `${duration}s`,
+          animationPlayState: reduceMotion ? "paused" : "running",
+        }}
       >
-        <div className="ts-marquee-track ts-marquee-left">
+        <div className={`ts-marquee-track ts-marquee-left ${reduceMotion ? "motion-reduce" : ""}`}>
           {repeated1.map((t, i) => (
             <Card key={`r1-${i}-${t.name}`} t={t} />
           ))}
@@ -131,9 +137,12 @@ export function TestimonialsMarquee({
       </div>
       <div
         className="ts-marquee-wrapper ts-marquee-mask"
-        style={{ ["--marquee-duration" as any]: `${duration * 1.1}s` }}
+        style={{
+          ["--marquee-duration" as any]: `${duration * 1.1}s`,
+          animationPlayState: reduceMotion ? "paused" : "running",
+        }}
       >
-        <div className="ts-marquee-track ts-marquee-right">
+        <div className={`ts-marquee-track ts-marquee-right ${reduceMotion ? "motion-reduce" : ""}`}>
           {repeated2.map((t, i) => (
             <Card key={`r2-${i}-${t.name}`} t={t} />
           ))}

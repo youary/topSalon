@@ -1,18 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Menu, Phone, X } from "lucide-react";
 
+import { BookingModal } from "@/components/booking-modal";
 import { CrestIcon } from "@/components/crest-icon";
-import {
-  MobileNav,
-  MobileNavHeader,
-  MobileNavMenu,
-  MobileNavToggle,
-  NavBody,
-  NavItems,
-  Navbar,
-} from "@/components/ui/resizable-navbar";
 
 type NavLink = {
   label: string;
@@ -27,163 +21,108 @@ export function TopSalonNavbar({
   navLinks,
 }: TopSalonNavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeLink, setActiveLink] = useState(() => navLinks[0]?.href ?? "");
-
-  const navItems = useMemo(
-    () => navLinks.map((link) => ({ name: link.label, link: link.href })),
-    [navLinks],
-  );
-
-  const closeMobile = () => setMobileOpen(false);
+  const [bookingOpen, setBookingOpen] = useState(false);
 
   useEffect(() => {
-    setActiveLink(navLinks[0]?.href ?? "");
-  }, [navLinks]);
-
-  const trackedSectionIds = useMemo(
-    () =>
-      navLinks
-        .map((link) => (link.href.startsWith("#") ? link.href.slice(1) : ""))
-        .filter(Boolean),
-    [navLinks],
-  );
-
-  useEffect(() => {
-    if (trackedSectionIds.length === 0) {
-      return;
-    }
-
-    const sections = trackedSectionIds
-      .map((id) => document.getElementById(id))
-      .filter((section): section is HTMLElement => Boolean(section));
-
-    if (sections.length === 0) {
-      return;
-    }
-
-    let animationFrame: number | null = null;
-
-    const resolveActiveSection = () => {
-      const viewportAnchor = window.innerHeight * 0.35;
-      let closest: { section: HTMLElement; distance: number } | null = null;
-      let exactMatchHref: string | null = null;
-
-      sections.forEach((section) => {
-        const rect = section.getBoundingClientRect();
-
-        if (rect.top <= viewportAnchor && rect.bottom >= viewportAnchor) {
-          exactMatchHref = `#${section.id}`;
-          return;
-        }
-
-        const distance = Math.min(
-          Math.abs(rect.top - viewportAnchor),
-          Math.abs(rect.bottom - viewportAnchor),
-        );
-
-        if (!closest || distance < closest.distance) {
-          closest = { section, distance };
-        }
-      });
-
-      const targetHref = exactMatchHref ?? (closest ? `#${closest.section.id}` : null);
-
-      if (targetHref) {
-        setActiveLink((prev) => (prev === targetHref ? prev : targetHref));
-      }
-    };
-
-    const handleScroll = () => {
-      if (animationFrame !== null) return;
-      animationFrame = window.requestAnimationFrame(() => {
-        animationFrame = null;
-        resolveActiveSection();
-      });
-    };
-
-    resolveActiveSection();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll);
-
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
-      if (animationFrame !== null) {
-        window.cancelAnimationFrame(animationFrame);
-      }
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
+      document.body.style.overflow = "";
     };
-  }, [trackedSectionIds]);
+  }, [mobileOpen]);
 
-  const handleNavActivate = (href: string) => {
-    setActiveLink(href);
+  const openBooking = () => {
+    setBookingOpen(true);
+    setMobileOpen(false);
   };
 
   return (
-    <header className="relative">
-      <Navbar className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
-        <NavBody>
-          <Brand lockupVariant="desktop" />
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div className="border-b border-[rgba(var(--asphalt-rgb),0.85)] bg-[rgba(var(--obsidian-rgb),0.95)] backdrop-blur-xl">
+        <div className="ts-container flex h-[72px] items-center justify-between gap-4">
+          <Brand onNavigate={() => setMobileOpen(false)} />
 
-          <NavItems
-            items={navItems}
-            onActivate={handleNavActivate}
-            activeLink={activeLink}
-            className="font-semibold text-[var(--text-primary)]"
-          />
-
-          <Link href="#scheduler" className="ts-cta-primary">
-            Book your cut
-          </Link>
-        </NavBody>
-
-        <MobileNav>
-          <MobileNavHeader>
-            <Brand lockupVariant="mobile" onNavigate={closeMobile} />
-            <MobileNavToggle
-              isOpen={mobileOpen}
-              onClick={() => setMobileOpen((prev) => !prev)}
-            />
-          </MobileNavHeader>
-          <MobileNavMenu isOpen={mobileOpen} onClose={closeMobile}>
-            <nav className="flex w-full flex-col gap-3">
-              {navLinks.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="text-lg font-medium uppercase tracking-[0.08em] text-[var(--text-primary)]"
-                  onClick={() => {
-                    setActiveLink(item.href);
-                    closeMobile();
-                  }}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-            <div className="flex w-full flex-col gap-4 pt-4">
+          <nav className="hidden items-center gap-8 text-sm font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)] lg:flex">
+            {navLinks.map((link) => (
               <Link
-                href="#scheduler"
-                className="ts-cta-primary w-full text-center"
-                onClick={closeMobile}
+                key={link.href}
+                href={link.href}
+                className="relative pb-1 transition-colors hover:text-[var(--text-primary)]"
               >
-                Book your cut
+                {link.label}
               </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={openBooking}
+              className="hidden min-h-[44px] items-center gap-2 rounded-[10px] border-2 border-[var(--accent-primary)] px-5 py-2 text-sm font-semibold uppercase tracking-[0.08em] text-[var(--bone)] transition hover:bg-[var(--accent-primary)] hover:text-[var(--text-inverse)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)] lg:inline-flex"
+            >
+              <Phone className="h-4 w-4" aria-hidden />
+              Book Now
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-label="Toggle navigation"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(var(--fade-rgb),0.4)] bg-[rgba(var(--bone-rgb),0.04)] text-[var(--text-primary)] transition hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)] lg:hidden"
+            >
+              {mobileOpen ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {mobileOpen ? (
+          <motion.div
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-x-0 top-[72px] bottom-0 z-40 bg-[rgba(var(--obsidian-rgb),0.96)] backdrop-blur-xl lg:hidden"
+          >
+            <div className="flex h-full flex-col justify-between px-6 py-8">
+              <nav className="flex flex-col gap-4">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="text-lg font-semibold uppercase tracking-[0.08em] text-[var(--text-primary)]"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </nav>
+              <div className="flex flex-col gap-4">
+                <button
+                  type="button"
+                  onClick={openBooking}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border-2 border-[var(--accent-primary)] px-5 py-3 text-sm font-semibold uppercase tracking-[0.08em] text-[var(--bone)] transition hover:bg-[var(--accent-primary)] hover:text-[var(--text-inverse)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]"
+                >
+                  <Phone className="h-5 w-5" aria-hidden />
+                  Book Now
+                </button>
+                <p className="text-sm text-[var(--text-secondary)]">
+                  Call, DM, or WhatsApp anytime. Bookings stay visible across the site.
+                </p>
+              </div>
             </div>
-          </MobileNavMenu>
-        </MobileNav>
-      </Navbar>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+
       <div className="h-[72px]" aria-hidden />
+      <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
     </header>
   );
 }
 
-function Brand({
-  lockupVariant,
-  onNavigate,
-}: {
-  lockupVariant: "desktop" | "mobile";
-  onNavigate?: () => void;
-}) {
+function Brand({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <Link
       href="#home"
@@ -191,21 +130,19 @@ function Brand({
       onClick={onNavigate}
     >
       <span
-        className="flex h-10 w-10 items-center justify-center rounded-full border ts-border-default"
-        style={{
-          color: "var(--accent-primary)",
-          borderColor: "rgba(var(--shear-red-rgb), 0.45)",
-        }}
+        className="flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(var(--shear-red-rgb),0.45)] text-[var(--accent-primary)]"
       >
-        <CrestIcon width={lockupVariant === "mobile" ? 24 : 28} />
+        <CrestIcon width={26} />
       </span>
       <div>
-        <span className="ts-label">TOPSALON</span>
+        <span className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)]">
+          Topsalon
+        </span>
         <p
           className="m-0 text-sm"
           style={{ color: "var(--text-secondary)" }}
         >
-          Vintage craft · Modern finish
+          Gallery · Team · Services · Contact
         </p>
       </div>
     </Link>
